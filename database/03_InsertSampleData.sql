@@ -1,1 +1,163 @@
+-- Member 02
+INSERT INTO AISKILL(skillName,GenAI,ML,DL,NLP,ComputerVision,DataAnalytics) VALUES
+('Generative AI', 1, 0, 0, 0, 0, 0),
+('Machine Learning', 0, 1, 0, 0, 0, 0),
+('Deep Learning', 0, 0, 1, 0, 0, 0),
+('Natural Language Processing', 0, 0, 0, 1, 0, 0),
+('Computer Vision', 0, 0, 0, 0, 1, 0),
+('Data Analytics', 0, 0, 0, 0, 0, 1),
+('Neural Networks', 0, 0, 1, 0, 0, 0),
+('Chatbot Development', 1, 0, 0, 1, 0, 0),
+('Image Recognition', 0, 0, 1, 0, 1, 0),
+('Predictive Modelling', 0, 1, 0, 0, 0, 1);
+
+INSERT INTO AISERVICE(serviceName,description,category) VALUES
+('AI Chatbot Development', 'Development of intelligent chatbots', 'Generative AI'),
+('Image Recognition', 'Recognition of objects in images', 'Computer Vision'),
+('Predictive Analytics', 'Prediction using historical data', 'Machine Learning'),
+('Text Analysis', 'Analysis of text documents', 'NLP'),
+('Data Visualization', 'Visual representation of datasets', 'Data Analytics'),
+('Speech Recognition', 'Conversion of speech into text', 'Deep Learning'),
+('Recommendation System', 'Personalized product recommendations', 'Machine Learning'),
+('Face Detection', 'Detection of human faces in images', 'Computer Vision'),
+('AI Content Generation', 'Automatic generation of content', 'Generative AI'),
+('Sentiment Analysis', 'Identification of opinions in text', 'NLP');
+
+INSERT INTO PROJECT(clientID,description,postDate,title,deadline,budget,status) VALUES
+(1, 'Develop an AI chatbot for an online store', GETDATE(), 'E-Commerce AI Chatbot', '2027-01-30', 500000, 'Open'),
+(1, 'Predict house prices using historical data', GETDATE(), 'House Price Prediction', '2027-02-15', 750000, 'Open'),
+(1, 'Build a facial recognition application', GETDATE(), 'Facial Recognition System', '2027-02-20', 900000, 'In Progress'),
+(1, 'Analyse customer reviews and opinions', GETDATE(), 'Customer Sentiment Analysis', '2027-03-01', 450000, 'Open'),
+(1, 'Create a product recommendation system', GETDATE(), 'Product Recommendation System', '2027-03-10', 800000, 'Open'),
+(1, 'Develop a speech recognition application', GETDATE(), 'Speech Recognition Application', '2027-03-15', 650000, 'Completed'),
+(1, 'Detect fraudulent financial transactions', GETDATE(), 'Financial Fraud Detection', '2027-03-20', 1000000, 'In Progress'),
+(1, 'Classify images using deep learning', GETDATE(), 'Image Classification', '2027-04-01', 550000, 'Open'),
+(1, 'Generate marketing content using AI', GETDATE(), 'AI Content Generator', '2027-04-10', 600000, 'Canceled'),
+(1, 'Build an interactive business dashboard', GETDATE(), 'Business Intelligence Dashboard', '2027-04-20', 700000, 'Open');
+
+INSERT INTO PROJECT_REQUIREMENT (projectID, description)
+SELECT projectID, 'The system must provide an easy-to-use interface'
+FROM PROJECT WHERE title = 'E-Commerce AI Chatbot'
+
+SELECT projectID, 'The system must predict house prices accurately'
+FROM PROJECT
+WHERE title = 'House Price Prediction'
+
+UNION ALL
+
+SELECT projectID, 'The system must detect faces from uploaded images'
+FROM PROJECT
+WHERE title = 'Facial Recognition System'
+
+UNION ALL
+
+SELECT projectID, 'The system must classify positive and negative reviews'
+FROM PROJECT
+WHERE title = 'Customer Sentiment Analysis'
+
+UNION ALL
+
+SELECT projectID, 'The system must recommend relevant products'
+FROM PROJECT
+WHERE title = 'Product Recommendation System'
+
+UNION ALL
+
+SELECT projectID, 'The system must convert speech into text'
+FROM PROJECT
+WHERE title = 'Speech Recognition Application'
+
+UNION ALL
+
+SELECT projectID, 'The system must identify suspicious transactions'
+FROM PROJECT
+WHERE title = 'Financial Fraud Detection'
+
+UNION ALL
+
+SELECT projectID, 'The system must classify uploaded images'
+FROM PROJECT
+WHERE title = 'Image Classification'
+
+UNION ALL
+
+SELECT projectID, 'The system must generate marketing content'
+FROM PROJECT
+WHERE title = 'AI Content Generator'
+
+UNION ALL
+
+SELECT projectID, 'The system must display business data visually'
+FROM PROJECT
+WHERE title = 'Business Intelligence Dashboard';
+
+
+INSERT INTO PROJECT_AISKILL(projectID, skillID)
+SELECT P.projectID, S.skillID
+FROM PROJECT P
+JOIN AISKILL S
+    ON
+    (P.title = 'E-Commerce AI Chatbot'
+        AND S.skillName IN ('Generative AI', 'Chatbot Development'))
+
+    OR (P.title = 'House Price Prediction'
+        AND S.skillName IN ('Machine Learning', 'Predictive Modelling'))
+
+    OR (P.title = 'Facial Recognition System'
+        AND S.skillName IN ('Computer Vision', 'Deep Learning'))
+
+    OR (P.title = 'Customer Sentiment Analysis'
+        AND S.skillName IN ('Natural Language Processing', 'Data Analytics'))
+
+    OR (P.title = 'Product Recommendation System'
+        AND S.skillName IN ('Machine Learning', 'Data Analytics'))
+
+    OR (P.title = 'Speech Recognition Application'
+        AND S.skillName IN ('Deep Learning', 'Natural Language Processing'))
+
+    OR (P.title = 'Financial Fraud Detection'
+        AND S.skillName IN ('Machine Learning', 'Data Analytics'))
+
+    OR (P.title = 'Image Classification'
+        AND S.skillName IN ('Computer Vision', 'Deep Learning'))
+
+    OR (P.title = 'AI Content Generator'
+        AND S.skillName IN ('Generative AI', 'Natural Language Processing'))
+
+    OR (P.title = 'Business Intelligence Dashboard'
+        AND S.skillName IN ('Data Analytics', 'Machine Learning'));
+
+INSERT INTO FREELANCER_AISKILL(freelancerUserID, skillID, Exp_years)
+SELECT 2, skillID, 3 -- expyrs
+FROM AISKILL
+WHERE skillName IN
+(
+    'Generative AI',
+    'Machine Learning',
+    'Deep Learning',
+    'Natural Language Processing',
+    'Computer Vision',
+    'Data Analytics',
+    'Neural Networks',
+    'Chatbot Development',
+    'Image Recognition',
+    'Predictive Modelling'
+);
+
+INSERT INTO FREELANCER_AISERVICE (freelancerUserID, serviceID)
+SELECT 2, serviceID  -- 2 = the freelancer's UserID
+FROM AISERVICE
+WHERE serviceName IN
+(
+    'AI Chatbot Development',
+    'Image Recognition',
+    'Predictive Analytics',
+    'Text Analysis',
+    'Data Visualization',
+    'Speech Recognition',
+    'Recommendation System',
+    'Face Detection',
+    'AI Content Generation',
+    'Sentiment Analysis'
+);
 
