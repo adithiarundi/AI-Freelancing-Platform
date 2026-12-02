@@ -1,1 +1,67 @@
+--Member 02
+CREATE TABLE AISKILL(
+	skillID INT  IDENTITY(1,1) PRIMARY KEY NOT NULL,
+	skillName VARCHAR (5000) NOT NULL,
+	GenAI BIT NOT NULL DEFAULT 0,
+    ML BIT NOT NULL DEFAULT 0,
+    DL BIT NOT NULL DEFAULT 0,
+    NLP BIT NOT NULL DEFAULT 0,
+    ComputerVision BIT NOT NULL DEFAULT 0,
+    DataAnalytics BIT NOT NULL DEFAULT 0,
+);
+
+CREATE TABLE AISERVICE (
+	serviceID INT IDENTITY (1,1) PRIMARY KEY NOT NULL,
+	serviceName VARCHAR (5000) NOT NULL,
+	description VARCHAR (4000),
+	category VARCHAR(4000) NOT NULL
+);
+
+CREATE TABLE PROJECT(
+	projectID INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
+	clientID INT NOT NULL,
+	description VARCHAR (5000),
+	postDate DATE DEFAULT GETDATE(),
+	title VARCHAR (5000) NOT NULL,
+	deadline DATE NOT NULL,
+	budget DECIMAL(12,2) NOT NULL,
+	status VARCHAR (4000) DEFAULT 'OPEN',
+	FOREIGN KEY(clientID) REFERENCES CLIENT(UserID),
+    CHECK (budget >= 0),
+    CHECK (status IN ('Open', 'In progress','Completed','Canceled')),
+    CHECK (deadline >= postDate)
+);
+
+CREATE TABLE PROJECT_REQUIREMENT(
+    requirementID INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
+    projectID INT NOT NULL,
+    description VARCHAR(5000),
+    FOREIGN KEY (projectID) REFERENCES PROJECT(projectID)
+);
+
+CREATE TABLE PROJECT_AISKILL(
+    skillID INT NOT NULL,
+    projectID INT NOT NULL,
+    PRIMARY KEY (skillID,projectID),
+    FOREIGN KEY (skillID) REFERENCES AISKILL(skillID),
+    FOREIGN KEY (projectID) REFERENCES PROJECT(projectID)
+);
+
+CREATE TABLE FREELANCER_AISKILL (
+    freelancerUserID INT NOT NULL,
+    skillID INT NOT NULL,
+    Exp_years INT,
+    PRIMARY KEY (freelancerUserID, skillID),
+    FOREIGN KEY (freelancerUserID) REFERENCES FREELANCER(UserID),
+    FOREIGN KEY (skillID) REFERENCES AISKILL(skillID)
+);
+
+CREATE TABLE FREELANCER_AISERVICE(
+    freelancerUserID INT NOT NULL,
+    serviceID INT NOT NULL,
+    PRIMARY KEY (freelancerUserID, serviceID),
+    FOREIGN KEY (freelancerUserID) REFERENCES FREELANCER(UserID),
+    FOREIGN KEY (serviceID) REFERENCES AISERVICE(serviceID)
+);
+
 
