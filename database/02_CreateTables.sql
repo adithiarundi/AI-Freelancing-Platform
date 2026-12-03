@@ -105,4 +105,15 @@ CREATE TABLE FREELANCER_AISERVICE(
     FOREIGN KEY (serviceID) REFERENCES AISERVICE(serviceID)
 );
 
+--Member 03: Mewni Kulathunga
+CREATE TABLE PROPOSAL
+    proposalID INT IDENTITY(1,1) PRIMARY KEY,
+    projectID INT NOT NULL,
+    UserID INT NOT NULL,
+    bid_amount DECIMAL(10,2) NOT NULL,
+    delivary_days SMALLINT UNSIGNED NOT NULL,
+    cover_letter TEXT NULL,
+    submitted_date DATE NOT NULL,
+    
+
 
