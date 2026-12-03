@@ -5,8 +5,8 @@
  * Matches the SQL Server AISKILL table.
  */
 
-require_once __DIR__ . '/includes/functions.php';
-require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
 
 $errors = [];
 
@@ -222,7 +222,7 @@ $skills = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $editing = $form['skill_id'] !== '';
 $pageTitle = 'AI Skill Management';
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <h1>AI Skill Management</h1>
@@ -447,4 +447,4 @@ require __DIR__ . '/includes/header.php';
 
 </section>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
