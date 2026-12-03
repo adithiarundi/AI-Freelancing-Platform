@@ -1,4 +1,19 @@
---Member 02
+--Member 01: Teesha Udari
+CREATE TABLE [USER] (
+    UserID INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
+    Fname VARCHAR(100) NOT NULL,
+    Lname VARCHAR(100) NOT NULL,
+    Email VARCHAR(255) NOT NULL UNIQUE,
+    country VARCHAR(100) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    Role VARCHAR(20) NOT NULL,
+    Account_Status VARCHAR(20) NOT NULL DEFAULT 'Active',
+    Created_at DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+    CONSTRAINT CK_USER_Role CHECK (Role IN ('Freelancer', 'Client', 'Admin', 'Manager')),
+    CONSTRAINT CK_USER_STATUS CHECK (Account_Status IN ('Active', 'Inactive', 'Suspended')),
+    CONSTRAINT CK_USER_Email CHECK (Email LIKE '_%@_%._%')  
+);
+--Member 02: Adithi Arundi
 CREATE TABLE AISKILL(
 	skillID INT  IDENTITY(1,1) PRIMARY KEY NOT NULL,
 	skillName VARCHAR (5000) NOT NULL,
