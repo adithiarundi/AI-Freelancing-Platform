@@ -5,8 +5,8 @@
  * Matches the SQL Server AISERVICE table.
  */
 
-require_once __DIR__ . '/includes/functions.php';
-require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
 
 $errors = [];
 
@@ -204,7 +204,7 @@ $editing = $form['service_id'] !== '';
 
 $pageTitle = 'AI Service Management';
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <h1>AI Service Management</h1>
@@ -434,4 +434,4 @@ require __DIR__ . '/includes/header.php';
 
 </section>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
