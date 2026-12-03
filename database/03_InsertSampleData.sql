@@ -39,6 +39,8 @@ INSERT INTO PROJECT_REQUIREMENT (projectID, description)
 SELECT projectID, 'The system must provide an easy-to-use interface'
 FROM PROJECT WHERE title = 'E-Commerce AI Chatbot'
 
+UNION ALL 
+
 SELECT projectID, 'The system must predict house prices accurately'
 FROM PROJECT
 WHERE title = 'House Price Prediction'
