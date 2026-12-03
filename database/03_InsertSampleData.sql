@@ -1,4 +1,29 @@
--- Member 02
+-- Member 01: Teesha Udari
+DECLARE @pw VARCHAR(255) = CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Welcome@123'), 2);
+
+INSERT INTO [USER] (Fname, Lname, Email, country, password_hash, Role, Account_Status) VALUES
+('Nimal', 'Perera', 'nimal@lankaretail.com', 'Sri Lanka', @pw, 'Client', 'Active'),
+('Kasun', 'Fernando', 'kasun.f@gmail.com', 'Sri Lanka', @pw, 'Freelancer', 'Active'),
+('Sarah', 'Johnson', 'sarah.johnson@lemon.co.uk', 'United Kingdom', @pw, 'Client', 'Active'),
+('Priya', 'Sharma', 'priyasharma@mail.com', 'India', @pw, 'Freelancer', 'Active'),
+('Michael', 'Chen','m.chen@fidz.sg', 'Singapore', @pw, 'Manager', 'Active'),
+('Ahmed', 'Ali', 'ali.ahmed@mail.com', 'Egypt', @pw, 'Freelancer', 'Active'),
+('Emi', 'Davis', 'emidavis@greenleaf.com.au', 'Australia', @pw, 'Client', 'Active'),
+('Tharushi', 'Silva', 'tharushi.s@gmail.com', 'Sri Lanka', @pw, 'Admin', 'Active'),
+('Carlos', 'Sainz', 'carlossainz@jelo.com.br', 'Brazil', @pw, 'Client', 'Active'),
+('Anna', 'Kowalski', 'anna.k@mail.com', 'Poland', @pw, 'Manager', 'Active'),
+('David', 'Lee', 'dav.lee@mail.com', 'Canada', @pw, 'Admin', 'Active'),
+('Rohan', 'Mehta', 'rohan.m@mail.com', 'India', @pw, 'Freelancer', 'Active'),
+('Fatima', 'Khan', 'fatimak@mediapipe.ae', 'UAE', @pw, 'Manager', 'Inactive'),
+('Lucas', 'Martines', 'lucas.m@mail.com', 'France', @pw, 'Client', 'Active'),
+('Hishuka', 'Tanaka', 'h.tanaka@sakura.jp', 'Japan', @pw, 'Manager', 'Active'),
+('Nadeesha', 'Jayawardhana', 'nadeesha.j@yahoo.com', 'Sri Lanka', @pw, 'Manager', 'Active'),
+('Olivia', 'Brian', 'oliviabrian@mail.com', 'USA', @pw, 'Client', 'Active'),
+('Daniel', 'Smith', 'd.smith@mail.com', 'Nigeria', @pw, 'Freelancer', 'Inactive'),
+('Sofia', 'Gonzalez', 'sofia.g@roses.it', 'Italy', @pw, 'Client', 'Active'),
+('Maya', 'Patel', 'mpatel@mail.com', 'India', @pw, 'Freelancer', 'Active');
+
+-- Member 02: Adithi Arundi
 INSERT INTO AISKILL(skillName,GenAI,ML,DL,NLP,ComputerVision,DataAnalytics) VALUES
 ('Generative AI', 1, 0, 0, 0, 0, 0),
 ('Machine Learning', 0, 1, 0, 0, 0, 0),
