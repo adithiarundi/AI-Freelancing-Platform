@@ -9,8 +9,6 @@ CREATE TABLE [USER] (
     Role VARCHAR(20) NOT NULL,
     Account_Status VARCHAR(20) NOT NULL DEFAULT 'Active',
     Created_at DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
-    CONSTRAINT CK_USER_Role CHECK (Role IN ('Freelancer', 'Client', 'Admin', 'Manager')),
-    CONSTRAINT CK_USER_STATUS CHECK (Account_Status IN ('Active', 'Inactive', 'Suspended')),
     CONSTRAINT CK_USER_Email CHECK (Email LIKE '_%@_%._%')  
 );
 
