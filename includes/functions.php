@@ -60,7 +60,7 @@ function csrf_check(): void
 
 /** Shared dropdown values - must match the ENUMs in the database. */
 const AI_CATEGORIES = [
-    'Machine Learning', 'Deep Learning', 'Natural Language Processing',
+    'Machine Learning', 'Deep Learning', 'NLP',
     'Computer Vision', 'Generative AI', 'Data Analytics', 'Other',
 ];
 const RECORD_STATUSES = ['Active', 'Inactive'];
