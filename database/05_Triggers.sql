@@ -1,7 +1,7 @@
 -- Member 01: Teesha Udari - Validate the freelancer profile role
 CREATE OR ALTER TRIGGER dbo.trg_Freelancer_ValidateRole
 ON dbo.FREELANCER
-AFTER INSERT, UPDATE
+INSTEAD OF INSERT
 AS
 BEGIN
     IF EXISTS ( SELECT 1 FROM inserted i
@@ -17,7 +17,7 @@ GO
 -- Validate the client profile role
 CREATE OR ALTER TRIGGER dbo.trg_Client_ValidateRole
 ON CLIENT
-AFTER INSERT, UPDATE
+INSTEAD OF INSERT
 AS
 BEGIN
     IF EXISTS (SELECT 1 FROM inserted i
@@ -33,7 +33,7 @@ GO
 -- Validate the admin profile role
 CREATE OR ALTER TRIGGER dbo.trg_Admin_ValidateRole
 ON dbo.ADMIN
-AFTER INSERT, UPDATE
+INSTEAD OF INSERT
 AS
 BEGIN
     IF EXISTS ( SELECT 1 FROM inserted i
@@ -49,7 +49,7 @@ GO
 -- Validate the manager profile role
 CREATE OR ALTER TRIGGER dbo.trg_Manager_ValidateRole
 ON dbo.MANAGER
-AFTER INSERT, UPDATE
+INSTEAD OF INSERT
 AS
 BEGIN
     IF EXISTS ( SELECT 1 FROM inserted i
