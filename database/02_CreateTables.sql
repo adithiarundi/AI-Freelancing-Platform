@@ -132,6 +132,18 @@ CREATE TABLE PROPOSAL (
     CHECK (estimated_days > 0)
 );
 
+CREATE TABLE ASSIGNMENT (
+    assignmentID INT IDENTITY(1,1) PRIMARY KEY,
+    proposalID INT NOT NULL,
+    startDate DATE NOT NULL,
+    endDate DATE NOT NULL,
+    status VARCHAR(100) DEFAULT 'Assigned',
+    FOREIGN KEY (proposalID) REFERENCES PROPOSAL(proposalID),
+    CHECK (status IN ('Assigned', 'Inprogress', 'Completed', 'Cancelled')),
+    CHECK (endDate >= startDate),
+
+);
+
 --Member 04: Chavini Dinisha
 CREATE TABLE PAYMENT
 (
