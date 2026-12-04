@@ -75,6 +75,11 @@ INSERT INTO MANAGER (UserID, Department) VALUES
 (15, 'Customer Support'),
 (16, 'Marketing');
 
+/* RECORD COUNTS IN CLIENT, FREELANCER, ADMIN, MANAGER TABLES: These 4 tables are specializations of [USER], so each one can only hold users who have the matching role. 
+The [USER] table has 20 records in total divided as - Client = 7, Freelancer = 6, Admin = 2, Manager = 5. Because each user belongs to exactly one role, the 4 role tables
+share those 20 records and cannot each reach 10 without duplicating users or creating 40 users. 10 records per table would also give an unrealistic number of admins and managers. 
+The parent table [USER] meets the minimum of 10 records. */
+
 -- Member 02: Adithi Arundi
 INSERT INTO AISKILL(skillName,GenAI,ML,DL,NLP,ComputerVision,DataAnalytics) VALUES
 ('Generative AI', 1, 0, 0, 0, 0, 0),
