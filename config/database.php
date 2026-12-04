@@ -1,6 +1,6 @@
 <?php
 
-$server = "Adithi\\SQLEXPRESS01";
+$server = "LAPTOP-A0SICM4T\SQLEXPRESS";
 $database = "AI_FreelancingPlatform";
 
 try {
