@@ -140,7 +140,7 @@ CREATE TABLE ASSIGNMENT (
     status VARCHAR(100) DEFAULT 'Assigned',
     FOREIGN KEY (proposalID) REFERENCES PROPOSAL(proposalID),
     CHECK (status IN ('Assigned', 'Inprogress', 'Completed', 'Cancelled')),
-    CHECK (endDate >= startDate),
+    CHECK (endDate >= startDate)
 
 );
 
