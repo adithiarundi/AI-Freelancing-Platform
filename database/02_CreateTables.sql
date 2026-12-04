@@ -78,10 +78,10 @@ CREATE TABLE PROJECT(
 	title VARCHAR (5000) NOT NULL,
 	deadline DATE NOT NULL,
 	budget DECIMAL(12,2) NOT NULL,
-	status VARCHAR (4000) DEFAULT 'OPEN',
+	status VARCHAR (4000) DEFAULT 'Open',
 	FOREIGN KEY(clientID) REFERENCES CLIENT(UserID),
     CHECK (budget >= 0),
-    CHECK (status IN ('Open', 'In progress','Completed','Canceled')),
+    CHECK (status IN ('Open', 'In Progress','Completed','Canceled')),
     CHECK (deadline >= postDate)
 );
 
@@ -171,6 +171,6 @@ CREATE TABLE PROJECT_TRACKING
         CHECK (progressPercentage BETWEEN 0 AND 100),
 
     CONSTRAINT CHK_TRACKING_STATUS
-        CHECK (projectStatus IN ('Open','In progress','Completed','Canceled'))
+        CHECK (projectStatus IN ('Open','In Progress','Completed','Canceled'))
 );
 
