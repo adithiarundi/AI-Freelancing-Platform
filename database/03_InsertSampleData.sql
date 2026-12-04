@@ -55,6 +55,14 @@ INSERT INTO CLIENT (UserID, organization_name, client_type) VALUES
 (14, NULL, 'Individual'),
 (17, NULL, 'Individual'),
 (19, 'Roses Italia', 'Organization');
+
+INSERT INTO FREELANCER (UserID, Bio, hourly_rate, experience_years) VALUES
+(2, 'Full-stack AI engineer focused on NLP and chatbot development', 4500.00, 5),
+(4, 'Machine learning engineer specializing in predictive modelling',6000.00, 7),
+(6, 'Computer vision and deep learning researcher', 5500.00, 6),
+(12, 'Recommendation systems and ML pipeline developer', 5000.00, 4),
+(18, 'Speech recognition and audio ML developer', 4000.00, 4),
+(20, 'Deep learning engineer experienced in image classification', 5200.00, 5);
 -- Member 02: Adithi Arundi
 INSERT INTO AISKILL(skillName,GenAI,ML,DL,NLP,ComputerVision,DataAnalytics) VALUES
 ('Generative AI', 1, 0, 0, 0, 0, 0),
