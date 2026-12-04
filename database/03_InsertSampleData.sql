@@ -46,6 +46,15 @@ INSERT INTO USER_PHONE (UserID, phone) VALUES
 (18, '+23481237835'),
 (19, '+39771234568'),
 (20, '+91689275325');
+
+INSERT INTO CLIENT (UserID, organization_name, client_type) VALUES
+(1, 'Ceylon Retailers', 'Organization'),
+(3, 'Lemon Digital', 'Organization'),
+(7, 'Greenleaf Solutions', 'Organization'),
+(9, 'Jelo Brazil', 'Organization'),
+(14, NULL, 'Individual'),
+(17, NULL, 'Individual'),
+(19, 'Roses Italia', 'Organization');
 -- Member 02: Adithi Arundi
 INSERT INTO AISKILL(skillName,GenAI,ML,DL,NLP,ComputerVision,DataAnalytics) VALUES
 ('Generative AI', 1, 0, 0, 0, 0, 0),
