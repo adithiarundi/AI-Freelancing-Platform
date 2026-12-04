@@ -118,18 +118,19 @@ CREATE TABLE FREELANCER_AISERVICE(
 );
 
 --Member 03: Mewni Kulathunga
-CREATE TABLE PROPOSAL
+CREATE TABLE PROPOSAL (
     proposalID INT IDENTITY(1,1) PRIMARY KEY,
     projectID INT NOT NULL,
     UserID INT NOT NULL,
     estimated_days DATE NOT NULL,
-    cover_letter TEXT NULL,
+    cover_letter TEXT NOT NULL,
     submitted_date DATE NOT NULL DEFAULT GETDATE(),
     status VARCHAR (100) DEFAULT 'Pending',
     FOREIGN KEY (UserID) REFERENCES FREELANCER (UserID),
     FOREIGN KEY (projectID) REFERENCES PROJECT (projectID),
     CHECK (status IN('Pending', 'Accepted', 'Rejected')),
-    CHECK (estimated_days > 0),
+    CHECK (estimated_days > 0)
+);
 
 --Member 04: Chavini Dinisha
 CREATE TABLE PAYMENT
