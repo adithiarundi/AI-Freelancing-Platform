@@ -62,6 +62,9 @@ BEGIN
 END;
 GO
 
+INSERT INTO FREELANCER (UserID, Bio, hourly_rate, experience_years) VALUES (1, 'Should fail!', 3000, 1);
+
+
 --Member 02 : Adithi Arundi - Trigger (Automatically update payment or outstanding amount when a payment is recorded.)
 
 CREATE OR ALTER TRIGGER dbo.trg_UpdatePaymentAmount
