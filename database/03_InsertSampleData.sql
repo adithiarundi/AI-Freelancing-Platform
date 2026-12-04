@@ -120,57 +120,39 @@ INSERT INTO PROJECT(clientID,description,postDate,title,deadline,budget,status) 
 INSERT INTO PROJECT_REQUIREMENT (projectID, description)
 SELECT projectID, 'The system must provide an easy-to-use interface'
 FROM PROJECT WHERE title = 'E-Commerce AI Chatbot'
-
 UNION ALL 
-
 SELECT projectID, 'The system must predict house prices accurately'
 FROM PROJECT
 WHERE title = 'House Price Prediction'
-
 UNION ALL
-
 SELECT projectID, 'The system must detect faces from uploaded images'
 FROM PROJECT
 WHERE title = 'Facial Recognition System'
-
 UNION ALL
-
 SELECT projectID, 'The system must classify positive and negative reviews'
 FROM PROJECT
 WHERE title = 'Customer Sentiment Analysis'
-
 UNION ALL
-
 SELECT projectID, 'The system must recommend relevant products'
 FROM PROJECT
 WHERE title = 'Product Recommendation System'
-
 UNION ALL
-
 SELECT projectID, 'The system must convert speech into text'
 FROM PROJECT
 WHERE title = 'Speech Recognition Application'
-
 UNION ALL
-
 SELECT projectID, 'The system must identify suspicious transactions'
 FROM PROJECT
 WHERE title = 'Financial Fraud Detection'
-
 UNION ALL
-
 SELECT projectID, 'The system must classify uploaded images'
 FROM PROJECT
 WHERE title = 'Image Classification'
-
 UNION ALL
-
 SELECT projectID, 'The system must generate marketing content'
 FROM PROJECT
 WHERE title = 'AI Content Generator'
-
 UNION ALL
-
 SELECT projectID, 'The system must display business data visually'
 FROM PROJECT
 WHERE title = 'Business Intelligence Dashboard';
@@ -237,21 +219,24 @@ FROM (VALUES
 JOIN AISKILL s on s.skillName = v.skillName;
 
 INSERT INTO FREELANCER_AISERVICE (freelancerUserID, serviceID)
-SELECT 2, serviceID  -- 2 = the freelancer's UserID
-FROM AISERVICE
-WHERE serviceName IN
-(
-    'AI Chatbot Development',
-    'Image Recognition',
-    'Predictive Analytics',
-    'Text Analysis',
-    'Data Visualization',
-    'Speech Recognition',
-    'Recommendation System',
-    'Face Detection',
-    'AI Content Generation',
-    'Sentiment Analysis'
-);
+SELECT v.fid, s.serviceID
+FROM (VALUES
+    (2, 'AI Chatbot Development'),
+    (2, 'Text Analysis'),
+    (2, 'Sentiment Analysis'),
+    (2, 'AI Content Generation'),
+    (4, 'Predictive Analytics'),
+    (4, 'Data Visualization'),
+    (6, 'Image Recognition'),
+    (6, 'Face Detection'),
+    (12, 'Recommendation System'),
+    (12, 'Predictive Analytics'),
+    (18, 'Speech Recognition'),
+    (18, 'Text Analysis'),
+    (20, 'Image Recognition'),
+    (20, 'Face Detection')
+) AS v(fid, serviceName)
+JOIN AISERVICE s ON s.serviceName = v.serviceName;
 
 SELECT * FROM AISKILL;
 
