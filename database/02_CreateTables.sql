@@ -126,6 +126,51 @@ CREATE TABLE PROPOSAL
     delivary_days SMALLINT UNSIGNED NOT NULL,
     cover_letter TEXT NULL,
     submitted_date DATE NOT NULL,
-    
 
+--Member 04: Chavini Dinisha
+CREATE TABLE PAYMENT
+(
+    paymentID INT IDENTITY(1,1) PRIMARY KEY,
+    projectID INT NOT NULL,
+    amount DECIMAL(12,2) NOT NULL,
+    [status] VARCHAR(30) NOT NULL DEFAULT 'Pending',
+    [date] DATETIME DEFAULT GETDATE(),
+    [method] VARCHAR(50) NOT NULL,
+
+    CONSTRAINT CHK_PAYMENT_AMOUNT
+        CHECK (amount > 0),
+
+    CONSTRAINT CHK_PAYMENT_STATUS
+        CHECK ([status] IN ('Pending','Completed','Failed','Refunded'))
+);
+
+CREATE TABLE REVIEW
+(
+    reviewID INT IDENTITY(1,1) PRIMARY KEY,
+    projectID INT NOT NULL,
+    clientID INT NOT NULL,
+    freelancerID INT NOT NULL,
+    rating INT NOT NULL,
+    comment VARCHAR(1000),
+    reviewDate DATETIME DEFAULT GETDATE(),
+
+    CONSTRAINT CHK_REVIEW_RATING
+        CHECK (rating BETWEEN 1 AND 5)
+);
+
+CREATE TABLE PROJECT_TRACKING
+(
+    trackingID INT IDENTITY(1,1) PRIMARY KEY,
+    projectID INT NOT NULL,
+    projectStatus VARCHAR(30) NOT NULL,
+    progressPercentage INT NOT NULL DEFAULT 0,
+    updatedDate DATETIME DEFAULT GETDATE(),
+    statusDescription VARCHAR(1000),
+
+    CONSTRAINT CHK_TRACKING_PROGRESS
+        CHECK (progressPercentage BETWEEN 0 AND 100),
+
+    CONSTRAINT CHK_TRACKING_STATUS
+        CHECK (projectStatus IN ('Open','In progress','Completed','Canceled'))
+);
 
