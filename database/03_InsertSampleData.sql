@@ -282,3 +282,47 @@ JOIN FREELANCER F
 JOIN AISERVICE S
     ON FS.serviceID = S.serviceID;
 
+--Member 04: Chavini Dinisha
+INSERT INTO PAYMENT
+(projectID, amount, [status], [date], [method])
+VALUES
+(1,50000,'Completed','2026-11-01','Bank Transfer'),
+(2,25000,'Pending','2026-11-02','Credit Card'),
+(3,30000,'Completed','2026-11-03','PayPal'),
+(4,15000,'Failed','2026-11-04','Bank Transfer'),
+(5,45000,'Completed','2026-11-05','Credit Card'),
+(6,20000,'Pending','2026-11-06','PayPal'),
+(7,35000,'Completed','2026-11-07','Bank Transfer'),
+(8,18000,'Refunded','2026-11-08','Credit Card'),
+(9,40000,'Completed','2026-11-09','PayPal'),
+(10,22000,'Pending','2026-11-10','Bank Transfer');
+
+
+INSERT INTO REVIEW
+(projectID, clientID, freelancerID, rating, comment)
+VALUES
+(1,1,2,5,'Excellent chatbot development work.'),
+(2,1,4,4,'Very good machine learning solution.'),
+(3,1,6,5,'Excellent computer vision application.'),
+(4,1,12,4,'Good sentiment analysis results.'),
+(5,1,18,5,'Great recommendation system.'),
+(6,1,20,4,'Very professional delivery.'),
+(7,1,2,5,'Excellent fraud detection solution.'),
+(8,1,4,3,'Good image classification work.'),
+(9,1,6,4,'Creative AI content generation.'),
+(10,1,12,5,'Excellent dashboard development.');
+
+
+INSERT INTO PROJECT_TRACKING
+(projectID, projectStatus, progressPercentage, statusDescription)
+VALUES
+(1,'Completed',100,'Chatbot development completed.'),
+(2,'In progress',60,'House price prediction model development.'),
+(3,'In progress',75,'Facial recognition testing.'),
+(4,'Open',0,'Project waiting to start.'),
+(5,'In progress',50,'Recommendation model development.'),
+(6,'Completed',100,'Speech recognition application delivered.'),
+(7,'In progress',80,'Fraud detection testing.'),
+(8,'Open',0,'Image classification project waiting to start.'),
+(9,'Canceled',0,'AI content generator project canceled.'),
+(10,'In progress',40,'Dashboard development underway.');
