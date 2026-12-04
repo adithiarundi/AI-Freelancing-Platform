@@ -212,21 +212,29 @@ JOIN AISKILL S
         AND S.skillName IN ('Data Analytics', 'Machine Learning'));
 
 INSERT INTO FREELANCER_AISKILL(freelancerUserID, skillID, Exp_years)
-SELECT 2, skillID, 3 -- expyrs
-FROM AISKILL
-WHERE skillName IN
-(
-    'Generative AI',
-    'Machine Learning',
-    'Deep Learning',
-    'Natural Language Processing',
-    'Computer Vision',
-    'Data Analytics',
-    'Neural Networks',
-    'Chatbot Development',
-    'Image Recognition',
-    'Predictive Modelling'
-);
+SELECT v.fid, s.skillID, v.yrs
+FROM (VALUES
+    (2, 'Natural Language Processing', 5),
+    (2, 'Deep Learning', 5),
+    (2, 'Generative AI', 3),
+    (4, 'Machine Learning', 7),
+    (4, 'Deep Learning', 6),
+    (4, 'Data Analytics', 4),
+    (6, 'Computer Vision', 6),
+    (6, 'Deep Learning', 5),
+    (6, 'Generative AI', 5),
+    (6, 'Neural Networks', 4),
+    (12, 'Machine Learning', 4),
+    (12, 'Data Analytics', 3),
+    (12, 'Neural Networks', 3),
+    (18, 'Deep Learning', 4),
+    (18, 'Natural Language Processing', 3),
+    (18, 'Neural Networks', 3),
+    (20, 'Deep Learning',5),
+    (20, 'Machine Learning', 5),
+    (20, 'Computer Vision', 4)
+) AS v(fid, skillName, yrs)
+JOIN AISKILL s on s.skillName = v.skillName;
 
 INSERT INTO FREELANCER_AISERVICE (freelancerUserID, serviceID)
 SELECT 2, serviceID  -- 2 = the freelancer's UserID
