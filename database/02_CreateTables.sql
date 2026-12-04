@@ -132,7 +132,7 @@ CREATE TABLE PROPOSAL (
     CHECK (estimated_days > 0),
     CONSTRAINT UQ_PROPOSAL_Project_Freelancer UNIQUE (projectID, UserID),
     CONSTRAINT CK_PROPSAL_cover CHECK (LEN(LTRIM(RTRIM(cover_letter))) > 0)
-    
+
 );
 
 CREATE TABLE ASSIGNMENT (
@@ -141,9 +141,14 @@ CREATE TABLE ASSIGNMENT (
     startDate DATE NOT NULL,
     endDate DATE NOT NULL,
     status VARCHAR(100) DEFAULT 'Assigned',
+    agreedAmount DECIMAL(12,2) NOT NULL CONSTRAINT DF_ASSIGNMENT_agreed DEFAULT 0,
+    amountPaid DECIMAL(12,2) NOT NULL CONSTRAINT DF_ASSIGNMENT_paid DEFAULT 0,
+    outstandingAmount DECIMAL(12,2) NOT NULL CONSTRAINT DF_ASSIGNMENT_out DEFAULT 0,
+    CONSTRAINT UQ_ASSIGNMENT_proposal UNIQUE (proposalID),
     FOREIGN KEY (proposalID) REFERENCES PROPOSAL(proposalID),
-    CHECK (status IN ('Assigned', 'Inprogress', 'Completed', 'Cancelled')),
-    CHECK (endDate >= startDate)
+    CHECK (status IN ('Assigned', 'In Progress', 'Completed', 'Canceled')),
+    CHECK (endDate >= startDate),
+    CONSTRAINT CK_ASSIGNMENT_amounts CHECK (agreedAmount >= 0 AND aountPaid >= 0)
 
 );
 
