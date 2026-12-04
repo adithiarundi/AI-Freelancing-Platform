@@ -282,6 +282,34 @@ JOIN FREELANCER F
 JOIN AISERVICE S
     ON FS.serviceID = S.serviceID;
 
+--Member 03: Mewni Kulathunga
+INSERT INTO PROPOSAL (projectID, UserID, estimated_days, cover_letter, submitted_date, status) VALUES
+    (3,6,60,'I have delivered face detection and recognition systems using deep learning and will lead this build.','2026-10-15','Accepted'),
+    (3,20,75,'I can handle model training, optimisation and accuracy testing for the recognition system.','2026-10-16','Accepted'),
+    (6,18,40,'I specialise in speech recognition and audio ML and can deliver a working application.','2026-08-25','Accepted'),
+    (6,2,45,'I will handle the language-model post-processing and transcription clean-up.','2026-08-26','Accepted'),
+    (6,12,50,'I can build the ML pipeline and deployment for the speech application.','2026-08-27','Accepted'),
+    (7,4,65,'I will design the fraud detection models using anomaly detection and supervised classification.','2026-10-20','Accepted'),
+    (7,2,50,'I can add text-based signal analysis for transaction descriptions.','2026-10-21','Accepted'),
+    (7,6,70,'I can build the monitoring and evaluation tooling for the detection models.','2026-10-22','Accepted'),
+    (9,20,40,'I can build the generative content pipeline using fine-tuned models.','2026-10-05','Accepted'),
+    (9,2,45,'I will handle prompt design and content quality evaluation.','2026-10-06','Accepted');
+
+
+INSERT INTO ASSIGNMENT(proposalID, startDate, endDate, status, agreedAmount, amountPaid, outstandingAmount)
+VALUES
+    (1,'2026-11-14','2027-01-13','In Progress',450000.00,0,450000.00),
+    (2,'2026-11-19','2027-02-02','In Progress',450000.00,0,450000.00),
+    (3,'2026-09-05','2026-10-15','Completed',216666.67,216666.67,0),
+    (4,'2026-09-10','2026-10-25','Completed',216666.67,216666.67,0),
+    (5,'2026-09-15','2026-11-04','Completed',216666.66,216666.66,0),
+    (6,'2026-11-04','2027-01-08','In Progress',333333.34,0,333333.34),
+    (7,'2026-11-09','2026-12-29','In Progress',333333.33,0,333333.33),
+    (8,'2026-12-06','2027-02-14','Assigned',333333.33,0,333333.33),
+    (9,'2026-10-25','2026-12-04','Canceled',300000.00,0,300000.00),
+    (10,'2026-10-25','2026-12-09','Canceled',300000.00,0,300000.00);
+
+
 --Member 04: Chavini Dinisha
 INSERT INTO PAYMENT
 (projectID, amount, [status], [date], [method])
