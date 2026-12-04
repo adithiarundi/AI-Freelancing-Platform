@@ -124,7 +124,7 @@ CREATE TABLE PROPOSAL
     UserID INT NOT NULL,
     estimated_days DATE NOT NULL,
     cover_letter TEXT NULL,
-    submitted_date DATE NOT NULL,
+    submitted_date DATE NOT NULL DEFAULT GETDATE(),
     status VARCHAR (100) DEFAULT 'Pending',
     FOREIGN KEY (UserID) REFERENCES FREELANCER (UserID),
     FOREIGN KEY (projectID) REFERENCES PROJECT (projectID),
