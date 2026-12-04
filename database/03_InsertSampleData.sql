@@ -23,6 +23,29 @@ INSERT INTO [USER] (Fname, Lname, Email, country, password_hash, Role, Account_S
 ('Sofia', 'Gonzalez', 'sofia.g@roses.it', 'Italy', @pw, 'Client', 'Active'),
 ('Maya', 'Patel', 'mpatel@mail.com', 'India', @pw, 'Freelancer', 'Active');
 
+INSERT INTO USER_PHONE (UserID, phone) VALUES
+(1, '+94771234567'),
+(1, '+94711234567'),
+(2, '+94761234567'),
+(2, '+94778910112'),
+(3, '+447911123456'),
+(4, '+919876543210'),
+(5, '+6598765432'),
+(6, '+201234567'),
+(7, '+61400123456'),
+(8, '+94771234569'),
+(9, '+551198765432'),
+(10, '+48512345678'),
+(11, '+14161234567'),
+(12, '+91987645729'),
+(13, '+9712121212'),
+(14, '+33123456789'),
+(15, '+81312345678'),
+(16, '+94776289242'),
+(17, '+12125551233'),
+(18, '+23481237835'),
+(19, '+39771234568'),
+(20, '+91689275325');
 -- Member 02: Adithi Arundi
 INSERT INTO AISKILL(skillName,GenAI,ML,DL,NLP,ComputerVision,DataAnalytics) VALUES
 ('Generative AI', 1, 0, 0, 0, 0, 0),
