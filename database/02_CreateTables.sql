@@ -122,10 +122,14 @@ CREATE TABLE PROPOSAL
     proposalID INT IDENTITY(1,1) PRIMARY KEY,
     projectID INT NOT NULL,
     UserID INT NOT NULL,
-    bid_amount DECIMAL(10,2) NOT NULL,
-    delivary_days SMALLINT UNSIGNED NOT NULL,
+    estimated_days DATE NOT NULL,
     cover_letter TEXT NULL,
     submitted_date DATE NOT NULL,
+    status VARCHAR (100) DEFAULT 'Pending',
+    FOREIGN KEY (UserID) REFERENCES FREELANCER (UserID),
+    FOREIGN KEY (projectID) REFERENCES PROJECT (projectID),
+    CHECK (status IN('Pending', 'Accepted', 'Rejected')),
+    CHECK (estimated_days > 0),
 
 --Member 04: Chavini Dinisha
 CREATE TABLE PAYMENT
