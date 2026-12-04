@@ -237,21 +237,24 @@ FROM (VALUES
 JOIN AISKILL s on s.skillName = v.skillName;
 
 INSERT INTO FREELANCER_AISERVICE (freelancerUserID, serviceID)
-SELECT 2, serviceID  -- 2 = the freelancer's UserID
-FROM AISERVICE
-WHERE serviceName IN
-(
-    'AI Chatbot Development',
-    'Image Recognition',
-    'Predictive Analytics',
-    'Text Analysis',
-    'Data Visualization',
-    'Speech Recognition',
-    'Recommendation System',
-    'Face Detection',
-    'AI Content Generation',
-    'Sentiment Analysis'
-);
+SELECT v.fid, s.serviceID
+FROM (VALUES
+    (2, 'AI Chatbot Development'),
+    (2, 'Text Analysis'),
+    (2, 'Sentiment Analysis'),
+    (2, 'AI Content Generation'),
+    (4, 'Predictive Analytics'),
+    (4, 'Data Visualization'),
+    (6, 'Image Recognition'),
+    (6, 'Face Detection'),
+    (12, 'Recommendation System'),
+    (12, 'Predictive Analytics'),
+    (18, 'Speech Recognition'),
+    (18, 'Text Analysis'),
+    (20, 'Image Recognition'),
+    (20, 'Face Detection')
+) AS v(fid, serviceName)
+JOIN AISERVICE s ON s.serviceName = v.serviceName;
 
 SELECT * FROM AISKILL;
 
