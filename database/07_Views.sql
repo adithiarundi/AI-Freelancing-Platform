@@ -23,4 +23,5 @@ LEFT JOIN MANAGER m ON m.UserID = u.UserID;
 GO
 
 SELECT * FROM vw_UserProfileSummary;
+SELECT * FROM vw_UserProfileSummary WHERE Role = 'Client';
 
