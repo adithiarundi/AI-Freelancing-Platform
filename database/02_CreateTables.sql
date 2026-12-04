@@ -122,14 +122,17 @@ CREATE TABLE PROPOSAL (
     proposalID INT IDENTITY(1,1) PRIMARY KEY,
     projectID INT NOT NULL,
     UserID INT NOT NULL,
-    estimated_days DATE NOT NULL,
-    cover_letter TEXT NOT NULL,
+    estimated_days INT NOT NULL,
+    cover_letter VARCHAR(5000) NOT NULL,
     submitted_date DATE NOT NULL DEFAULT GETDATE(),
     status VARCHAR (100) DEFAULT 'Pending',
     FOREIGN KEY (UserID) REFERENCES FREELANCER (UserID),
     FOREIGN KEY (projectID) REFERENCES PROJECT (projectID),
     CHECK (status IN('Pending', 'Accepted', 'Rejected')),
-    CHECK (estimated_days > 0)
+    CHECK (estimated_days > 0),
+    CONSTRAINT UQ_PROPOSAL_Project_Freelancer UNIQUE (projectID, UserID),
+    CONSTRAINT CK_PROPSAL_cover CHECK (LEN(LTRIM(RTRIM(cover_letter))) > 0)
+    
 );
 
 CREATE TABLE ASSIGNMENT (
