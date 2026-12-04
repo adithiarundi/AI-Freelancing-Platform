@@ -1,4 +1,73 @@
---Member 02 : Trigger (Automatically update payment or outstanding amount when a payment is recorded.)
+-- Member 01: Teesha Udari - Validate the freelancer profile role
+CREATE OR ALTER TRIGGER dbo.trg_Freelancer_ValidateRole
+ON dbo.FREELANCER
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    IF EXISTS ( SELECT 1 FROM inserted i
+                JOIN dbo.[USER] u ON u.UserID = i.UserID
+                WHERE u.Role <> 'Freelancer')
+        PRINT 'Error: the user must have the role Freelancer!'
+    ELSE
+        INSERT INTO FREELANCER (UserID, Bio, hourly_rate, experience_years)
+        SELECT UserID, Bio, hourly_rate, experience_years FROM inserted;
+END;
+GO
+
+-- Validate the client profile role
+CREATE OR ALTER TRIGGER dbo.trg_Client_ValidateRole
+ON CLIENT
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    IF EXISTS (SELECT 1 FROM inserted i
+               JOIN [USER] u ON u.UserID = i.UserID
+               WHERE u.Role <> 'Client')
+        PRINT 'Error: the user must have the role Client!'
+    ELSE
+        INSERT INTO CLIENT (UserID, organization_name, client_type)
+        SELECT UserID, organization_name, client_type FROM inserted;
+END;
+GO
+
+-- Validate the admin profile role
+CREATE OR ALTER TRIGGER dbo.trg_Admin_ValidateRole
+ON dbo.ADMIN
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    IF EXISTS ( SELECT 1 FROM inserted i
+                JOIN dbo.[USER] u ON u.UserID = i.UserID
+                WHERE u.Role <> 'Admin')
+        PRINT 'Error: the user must have the role Admin!'
+    ELSE
+        INSERT INTO ADMIN (UserID, Access_level)
+        SELECT UserID, Access_level FROM inserted;
+END;
+GO
+
+-- Validate the manager profile role
+CREATE OR ALTER TRIGGER dbo.trg_Manager_ValidateRole
+ON dbo.MANAGER
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    IF EXISTS ( SELECT 1 FROM inserted i
+                JOIN dbo.[USER] u ON u.UserID = i.UserID
+                WHERE u.Role <> 'Manager')
+        PRINT 'Error: the user must have the role Manager!'
+    ELSE
+        INSERT INTO MANAGER (UserID, Department)
+        SELECT UserID, Department FROM inserted;
+END;
+GO
+
+INSERT INTO FREELANCER (UserID, Bio, hourly_rate, experience_years) VALUES (1, 'Should fail!', 3000, 1);
+INSERT INTO CLIENT (UserID, organization_name, client_type) VALUES (2, 'Should fail!', Organization);
+INSERT INTO ADMIN (UserID, Access_level) VALUES (5, 'Full');
+INSERT INTO MANAGER (UserID, Department) VALUES (8, 'Operations');
+
+--Member 02 : Adithi Arundi - Trigger (Automatically update payment or outstanding amount when a payment is recorded.)
 
 CREATE OR ALTER TRIGGER dbo.trg_UpdatePaymentAmount
 ON dbo.PAYMENT
