@@ -67,6 +67,14 @@ INSERT INTO FREELANCER (UserID, Bio, hourly_rate, experience_years) VALUES
 INSERT INTO ADMIN (UserID, Access_level) VALUES
 (8, 'Full'),
 (11, 'Limited');
+
+INSERT INTO MANAGER (UserID, Department) VALUES
+(5, 'Operations'),
+(10, 'Finance'),
+(13, 'Analytics'),
+(15, 'Customer Support'),
+(16, 'Marketing');
+
 -- Member 02: Adithi Arundi
 INSERT INTO AISKILL(skillName,GenAI,ML,DL,NLP,ComputerVision,DataAnalytics) VALUES
 ('Generative AI', 1, 0, 0, 0, 0, 0),
