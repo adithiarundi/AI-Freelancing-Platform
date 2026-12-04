@@ -297,3 +297,65 @@ JOIN FREELANCER F
 JOIN AISERVICE S
     ON FS.serviceID = S.serviceID;
 
+-- 1. Remove the old single-freelancer records
+DELETE FROM FREELANCER_AISKILL;
+DELETE FROM FREELANCER_AISERVICE;
+
+-- 2. Assign realistic skills to all 6 freelancers (IDs: 2, 4, 6, 12, 18, 20)
+INSERT INTO FREELANCER_AISKILL (freelancerUserID, skillID, Exp_years)
+VALUES
+    -- Freelancer 2 (NLP & Chatbot engineer, 5 yrs exp)
+    (2, (SELECT skillID FROM AISKILL WHERE skillName = 'Natural Language Processing'), 5),
+    (2, (SELECT skillID FROM AISKILL WHERE skillName = 'Chatbot Development'), 4),
+    (2, (SELECT skillID FROM AISKILL WHERE skillName = 'Generative AI'), 3),
+
+    -- Freelancer 4 (ML & Predictive modelling, 7 yrs exp)
+    (4, (SELECT skillID FROM AISKILL WHERE skillName = 'Machine Learning'), 7),
+    (4, (SELECT skillID FROM AISKILL WHERE skillName = 'Predictive Modelling'), 6),
+    (4, (SELECT skillID FROM AISKILL WHERE skillName = 'Data Analytics'), 5),
+
+    -- Freelancer 6 (Computer vision & DL researcher, 6 yrs exp)
+    (6, (SELECT skillID FROM AISKILL WHERE skillName = 'Computer Vision'), 6),
+    (6, (SELECT skillID FROM AISKILL WHERE skillName = 'Deep Learning'), 5),
+    (6, (SELECT skillID FROM AISKILL WHERE skillName = 'Image Recognition'), 5),
+
+    -- Freelancer 12 (Recommendation systems & ML pipelines, 4 yrs exp)
+    (12, (SELECT skillID FROM AISKILL WHERE skillName = 'Machine Learning'), 4),
+    (12, (SELECT skillID FROM AISKILL WHERE skillName = 'Data Analytics'), 4),
+
+    -- Freelancer 18 (Speech recognition & audio ML, 4 yrs exp)
+    (18, (SELECT skillID FROM AISKILL WHERE skillName = 'Deep Learning'), 4),
+    (18, (SELECT skillID FROM AISKILL WHERE skillName = 'Natural Language Processing'), 3),
+
+    -- Freelancer 20 (Deep learning & image classification, 5 yrs exp)
+    (20, (SELECT skillID FROM AISKILL WHERE skillName = 'Deep Learning'), 5),
+    (20, (SELECT skillID FROM AISKILL WHERE skillName = 'Computer Vision'), 4),
+    (20, (SELECT skillID FROM AISKILL WHERE skillName = 'Neural Networks'), 4);
+
+-- 3. Assign matching services to all 6 freelancers
+INSERT INTO FREELANCER_AISERVICE (freelancerUserID, serviceID)
+VALUES
+    -- Freelancer 2
+    (2, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'AI Chatbot Development')),
+    (2, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'AI Content Generation')),
+    (2, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Sentiment Analysis')),
+
+    -- Freelancer 4
+    (4, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Predictive Analytics')),
+    (4, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Data Visualization')),
+
+    -- Freelancer 6
+    (6, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Image Recognition')),
+    (6, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Face Detection')),
+
+    -- Freelancer 12
+    (12, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Recommendation System')),
+    (12, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Predictive Analytics')),
+
+    -- Freelancer 18
+    (18, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Speech Recognition')),
+    (18, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Text Analysis')),
+
+    -- Freelancer 20
+    (20, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Image Recognition')),
+    (20, (SELECT serviceID FROM AISERVICE WHERE serviceName = 'Face Detection'));
