@@ -10,7 +10,7 @@ require_once __DIR__ . '/../config/database.php';
 
 $errors = [];
 
-$statuses = ['Open', 'In progress', 'Completed', 'Canceled'];
+$statuses = ['Open', 'In Progress', 'Completed', 'Canceled'];
 
 $form = [
     'project_id' => '',
