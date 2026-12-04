@@ -42,7 +42,7 @@ CREATE TABLE FREELANCER (
 CREATE TABLE ADMIN (
     UserID INT PRIMARY KEY,
     Access_level VARCHAR(20) NOT NULL,
-    CONSTRAINT FK_ADMIN_USER FOREIGN KEY (UserID) REFERENCES [USER] (UserID) ON DELETE CASCADE,
+    CONSTRAINT FK_ADMIN_USER FOREIGN KEY (UserID) REFERENCES [USER] (UserID) ON DELETE CASCADE
 );
 
 CREATE TABLE MANAGER (
@@ -148,7 +148,7 @@ CREATE TABLE ASSIGNMENT (
     FOREIGN KEY (proposalID) REFERENCES PROPOSAL(proposalID),
     CHECK (status IN ('Assigned', 'In Progress', 'Completed', 'Canceled')),
     CHECK (endDate >= startDate),
-    CONSTRAINT CK_ASSIGNMENT_amounts CHECK (agreedAmount >= 0 AND aountPaid >= 0)
+    CONSTRAINT CK_ASSIGNMENT_amounts CHECK (agreedAmount >= 0 AND amountPaid >= 0)
 
 );
 
