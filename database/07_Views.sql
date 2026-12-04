@@ -22,3 +22,5 @@ LEFT JOIN ADMIN a ON a.UserID = u.UserID
 LEFT JOIN MANAGER m ON m.UserID = u.UserID;
 GO
 
+SELECT * FROM vw_UserProfileSummary;
+
