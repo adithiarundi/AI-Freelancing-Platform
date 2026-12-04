@@ -1,4 +1,5 @@
 <?php
+// Member 04 : Chavini Dinisha
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
