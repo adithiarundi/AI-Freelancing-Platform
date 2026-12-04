@@ -24,4 +24,6 @@ GO
 
 SELECT * FROM vw_UserProfileSummary;
 SELECT * FROM vw_UserProfileSummary WHERE Role = 'Client';
+SELECT * FROM vw_UserProfileSummary WHERE Role = 'Freelancer';
+
 
