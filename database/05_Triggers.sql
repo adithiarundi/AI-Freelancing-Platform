@@ -65,6 +65,7 @@ GO
 INSERT INTO FREELANCER (UserID, Bio, hourly_rate, experience_years) VALUES (1, 'Should fail!', 3000, 1);
 INSERT INTO CLIENT (UserID, organization_name, client_type) VALUES (2, 'Should fail!', Organization);
 INSERT INTO ADMIN (UserID, Access_level) VALUES (5, 'Full');
+INSERT INTO MANAGER (UserID, Department) VALUES (8, 'Operations');
 
 --Member 02 : Adithi Arundi - Trigger (Automatically update payment or outstanding amount when a payment is recorded.)
 
