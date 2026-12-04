@@ -63,6 +63,10 @@ INSERT INTO FREELANCER (UserID, Bio, hourly_rate, experience_years) VALUES
 (12, 'Recommendation systems and ML pipeline developer', 5000.00, 4),
 (18, 'Speech recognition and audio ML developer', 4000.00, 4),
 (20, 'Deep learning engineer experienced in image classification', 5200.00, 5);
+
+INSERT INTO ADMIN (UserID, Access_level) VALUES
+(8, 'Full'),
+(11, 'Limited');
 -- Member 02: Adithi Arundi
 INSERT INTO AISKILL(skillName,GenAI,ML,DL,NLP,ComputerVision,DataAnalytics) VALUES
 ('Generative AI', 1, 0, 0, 0, 0, 0),
