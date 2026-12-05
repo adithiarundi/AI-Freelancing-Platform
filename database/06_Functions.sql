@@ -26,7 +26,7 @@ SELECT UserID, dbo.fn_FreelancerAcceptenceRate(UserID) AS AcceptanceRatePercent
 FROM FREELANCER;
 
 --Member 04: Chavini Dinisha
---calculate payment totals and freelancer ratings.
+--calculate payment totals UDF 01
 CREATE OR ALTER FUNCTION dbo.fn_TotalProjectPayments
 (
     @ProjectID INT
@@ -45,6 +45,7 @@ BEGIN
 END;
 GO
 
+ -- Calculate freelancer ratings UDF 02
 CREATE OR ALTER FUNCTION dbo.fn_AverageFreelancerRating
 (
     @FreelancerID INT
