@@ -76,6 +76,7 @@ BEGIN
         SCOPE_IDENTITY() AS NewProjectID,
         'Project successfully created!' AS Message;
 END;
+GO
 
 EXEC sp_CreateProject
     @ClientID = 1,
@@ -92,7 +93,7 @@ WHERE title = 'AI Resume Screening System';
 -- MEMBER 04: STORED PROCEDURE 1
 -- Get all payments for a particular project
 
-
+GO
 CREATE OR ALTER PROCEDURE dbo.usp_GetProjectPayments
     @ProjectID INT
 AS
