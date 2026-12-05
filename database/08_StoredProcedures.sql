@@ -116,7 +116,6 @@ GO
 -- MEMBER 04: STORED PROCEDURE 2
 -- Add a new project tracking update
 
-
 CREATE OR ALTER PROCEDURE dbo.usp_UpdateProjectTracking
     @ProjectID INT,
     @ProjectStatus VARCHAR(30),
@@ -134,20 +133,20 @@ BEGIN
         WHERE projectID = @ProjectID
     )
     BEGIN
-        THROW 50001, 'Project does not exist.', 1;
+        ;THROW 50001, 'Project does not exist.', 1;
     END;
 
     -- Validate project status
     IF @ProjectStatus NOT IN
-       ('Open', 'In progress', 'Completed', 'Canceled')
+       ('Open', 'In Progress', 'Completed', 'Canceled')
     BEGIN
-        THROW 50002, 'Invalid project status.', 1;
+        ;THROW 50002, 'Invalid project status.', 1;
     END;
 
     -- Validate progress percentage
     IF @ProgressPercentage < 0 OR @ProgressPercentage > 100
     BEGIN
-        THROW 50003, 'Progress must be between 0 and 100.', 1;
+        ;THROW 50003, 'Progress must be between 0 and 100.', 1;
     END;
 
     -- Insert tracking update
@@ -166,4 +165,3 @@ BEGIN
         @Description
     );
 END;
-GO
