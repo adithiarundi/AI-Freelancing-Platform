@@ -202,3 +202,15 @@ CREATE TABLE PROJECT_TRACKING
         CHECK (projectStatus IN ('Open','In Progress','Completed','Canceled'))
 );
 
+--Member 01: Teesha Udari
+CREATE TABLE COMPLAINT (
+    complaintID INT IDENTITY(1,1) PRIMARY KEY,
+    UserID INT NOT NULL,
+    AdminUserID INT NULL,
+    Description VARCHAR(2000) NOT NULL,
+    Status VARCHAR(20) NOT NULL DEFAULT'Open',
+    Raised_date DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+    CONSTRAINT FK_COMPLAINT_USER FOREIGN KEY (UserID) REFERENCES [USER](UserID),
+    CONSTRAINT FK_COMPLAINT_ADMIN FOREIGN KEY (AdminUserID) REFERENCES ADMIN(UserID),
+    CONSTRAINT CK_COMPLAINT_Status CHECK (Status IN ('Open', 'In Review', 'Resolved', 'Rejected'))
+);
