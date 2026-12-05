@@ -27,6 +27,7 @@ FROM FREELANCER;
 
 --Member 04: Chavini Dinisha
 --calculate payment totals UDF 01
+GO
 CREATE OR ALTER FUNCTION dbo.fn_TotalProjectPayments
 (
     @ProjectID INT
