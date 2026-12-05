@@ -24,3 +24,42 @@ GO
 
 SELECT UserID, dbo.fn_FreelancerAcceptenceRate(UserID) AS AcceptanceRatePercent
 FROM FREELANCER;
+
+--Member 04: Chavini Dinisha
+--calculate payment totals and freelancer ratings.
+CREATE OR ALTER FUNCTION dbo.fn_TotalProjectPayments
+(
+    @ProjectID INT
+)
+RETURNS DECIMAL(12,2)
+AS
+BEGIN
+    DECLARE @Total DECIMAL(12,2);
+
+    SELECT @Total = ISNULL(SUM(amount), 0)
+    FROM PAYMENT
+    WHERE projectID = @ProjectID
+      AND [status] = 'Completed';
+
+    RETURN @Total;
+END;
+GO
+
+CREATE OR ALTER FUNCTION dbo.fn_AverageFreelancerRating
+(
+    @FreelancerID INT
+)
+RETURNS DECIMAL(4,2)
+AS
+BEGIN
+    DECLARE @Average DECIMAL(4,2);
+
+    SELECT @Average = ISNULL(
+        AVG(CAST(rating AS DECIMAL(4,2))), 0
+    )
+    FROM REVIEW
+    WHERE freelancerID = @FreelancerID;
+
+    RETURN @Average;
+END;
+GO
