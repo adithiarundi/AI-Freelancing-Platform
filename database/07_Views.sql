@@ -50,7 +50,13 @@ SELECT
     CONCAT(fu.Fname, ' ', fu.Lname) AS FreelancerName,
 
     f.hourly_rate,
-    dbo.fn_FreelancerAcceptanceRate(pr.UserID) AS FreelancerAcceptanceRate,
+    CAST(
+        ISNULL(
+            (SELECT SUM(CASE WHEN p2.status = 'Accepted' THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0)
+             FROM dbo.PROPOSAL p2
+             WHERE p2.UserID = pr.UserID), 
+        0) AS DECIMAL(5,2)
+    ) AS FreelancerAcceptanceRate,
     pr.estimated_days,
     pr.submitted_date,
     pr.status           AS ProposalStatus,
@@ -65,15 +71,11 @@ SELECT
          THEN DATEDIFF(DAY, CAST(GETDATE() AS DATE), a.endDate) 
     END AS DaysRemaining
 FROM dbo.PROPOSAL pr
-JOIN dbo.PROJECT p       ON p.projectID = pr.projectID
-JOIN dbo.[USER] cu       ON cu.UserID = p.clientID
-JOIN dbo.FREELANCER f    ON f.UserID = pr.UserID
-JOIN dbo.[USER] fu       ON fu.UserID = pr.UserID
+JOIN dbo.PROJECT p         ON p.projectID = pr.projectID
+JOIN dbo.[USER] cu         ON cu.UserID = p.clientID
+JOIN dbo.FREELANCER f      ON f.UserID = pr.UserID
+JOIN dbo.[USER] fu         ON fu.UserID = pr.UserID
 LEFT JOIN dbo.ASSIGNMENT a ON a.proposalID = pr.proposalID;
 GO
 
 SELECT * FROM vw_ProposalAssignmentSummary;
-SELECT * FROM vw_ProposalAssignmentSummary WHERE ProposalStatus = 'Pending';
-SELECT * FROM vw_ProposalAssignmentSummary WHERE AssignmentStatus = 'In Progress';
-osalStatus = 'Pending';
-SELECT * FROM vw_ProposalAssignmentSummary WHERE AssignmentStatus = 'In Progress';
