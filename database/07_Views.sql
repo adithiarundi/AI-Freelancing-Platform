@@ -39,7 +39,7 @@ SELECT
     p.status       AS ProjectStatus,
     p.clientID,    
     CONCAT(cu.Fname, '', cu.Lname)   AS ClientName,
-    pr.UserID      AS ClientName,    AS FreelancerID,
+    pr.UserID         AS FreelancerID,
     CONCAT(fu.Fname, '', fu.Lname)   AS FreelancerName,
     f.hourly_rate,
     dbo.fn_FreelancerAcceptanceRate(pr.UserID) AS FreelancerAcceptanceRate,
