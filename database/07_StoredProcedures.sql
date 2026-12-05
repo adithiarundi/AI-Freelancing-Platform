@@ -166,3 +166,79 @@ BEGIN
         @Description
     );
 END;
+
+-- Member 01: Assign a complaint to an admin 
+GO
+CREATE OR ALTER PROCEDURE dbo.usp_AssignComplaint
+    @ComplaintID INT,
+    @AdminUserID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @Status VARCHAR(20), @Raiser INT;
+
+    SELECT @Status = Status, @Raiser = UserID
+    FROM COMPLAINT WHERE complaintID = @ComplaintID;
+
+    IF @Status IS NULL
+        THROW 50101, 'Complaint does not exist.', 1;
+
+    IF @Status NOT IN ('Open', 'In Review')
+        THROW 50102, 'Only Open or In Review complaints can be assigned.', 1;
+
+    IF NOT EXISTS (SELECT 1 FROM ADMIN a JOIN [USER] u ON u.UserID = a.UserID
+                   WHERE a.UserID = @AdminUserID AND u.Account_Status = 'Active')
+        THROW 50103, 'Admin does not exist or is not active.', 1;
+
+    IF @AdminUserID = @Raiser
+        THROW 50104, 'An admin cannot handle their own complaint.', 1;
+
+    UPDATE COMPLAINT
+    SET AdminUserID = @AdminUserID,
+        Status = 'In Review'
+    WHERE complaintID = @ComplaintID
+      AND Status IN ('Open', 'In Review');
+
+    SELECT complaintID, UserID, AdminUserID, Status
+    FROM COMPLAINT WHERE complaintID = @ComplaintID;
+END;
+GO
+
+-- Member 01: Resolve or reject a complaint 
+CREATE OR ALTER PROCEDURE dbo.usp_ResolveComplaint
+    @ComplaintID INT,
+    @AdminUserID INT,
+    @Outcome VARCHAR(20)          
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @Status VARCHAR(20), @Handler INT;
+
+    IF @Outcome NOT IN ('Resolved', 'Rejected')
+        THROW 50111, 'Outcome must be Resolved or Rejected.', 1;
+
+    SELECT @Status = Status, @Handler = AdminUserID
+    FROM COMPLAINT WHERE complaintID = @ComplaintID;
+
+    IF @Status IS NULL
+        THROW 50112, 'Complaint does not exist.', 1;
+
+    IF @Status <> 'In Review'
+        THROW 50113, 'Only complaints that are In Review can be resolved or rejected.', 1;
+
+    IF @AdminUserID <> @Handler
+       AND NOT EXISTS (SELECT 1 FROM ADMIN WHERE UserID = @AdminUserID AND Access_level = 'Full')
+        THROW 50114, 'Only the assigned admin or a Full-access admin can close this complaint.', 1;
+
+    UPDATE COMPLAINT
+    SET Status = @Outcome,
+        AdminUserID = @AdminUserID
+    WHERE complaintID = @ComplaintID
+      AND Status = 'In Review';
+
+    SELECT complaintID, UserID, AdminUserID, Status
+    FROM COMPLAINT WHERE complaintID = @ComplaintID;
+END;
+GO
