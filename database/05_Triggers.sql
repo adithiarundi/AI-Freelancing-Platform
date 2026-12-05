@@ -71,8 +71,9 @@ SELECT * FROM ADMIN;
 INSERT INTO MANAGER (UserID, Department) VALUES (8, 'Operations');
 SELECT * FROM MANAGER;
 
---Member 02 : Adithi Arundi - Trigger (Automatically update payment or outstanding amount when a payment is recorded.)
 
+--Member 02 : Adithi Arundi - Trigger (Automatically update payment or outstanding amount when a payment is recorded.)
+GO
 CREATE OR ALTER TRIGGER dbo.trg_UpdatePaymentAmount
 ON dbo.PAYMENT
 AFTER INSERT, UPDATE, DELETE
@@ -80,37 +81,48 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    UPDATE A
-    SET
-        amountPaid = ISNULL(
-            (
+    WITH ProjectTotals AS (
+        -- 1. Calculate total completed payments per project
+        SELECT 
+            PR.projectID,
+            ISNULL((
                 SELECT SUM(P.amount)
                 FROM dbo.PAYMENT AS P
-                WHERE P.assignmentID = A.assignmentID
-                AND P.status = 'Completed'
-            ), 0
-        ),
-        outstandingAmount = A.agreedAmount - ISNULL(
-            (
-                SELECT SUM(P.amount)
-                FROM dbo.PAYMENT AS P
-                WHERE P.assignmentID = A.assignmentID
-                AND P.status = 'Completed'
-            ), 0
+                WHERE P.projectID = PR.projectID
+                  AND P.status = 'Completed'
+            ), 0) AS TotalPaid,
+            SUM(A.agreedAmount) AS TotalAgreed
+        FROM dbo.ASSIGNMENT AS A
+        JOIN dbo.PROPOSAL AS PR ON A.proposalID = PR.proposalID
+        WHERE PR.projectID IN (
+            SELECT projectID FROM inserted
+            UNION
+            SELECT projectID FROM deleted
         )
+        GROUP BY PR.projectID
+    )
+    -- 2. Split the paid amount proportionally across assignments on that project
+    UPDATE A
+    SET 
+        amountPaid = CASE 
+            WHEN PT.TotalAgreed > 0 THEN CAST((A.agreedAmount / PT.TotalAgreed) * PT.TotalPaid AS DECIMAL(12,2))
+            ELSE 0 
+        END,
+        outstandingAmount = A.agreedAmount - CASE 
+            WHEN PT.TotalAgreed > 0 THEN CAST((A.agreedAmount / PT.TotalAgreed) * PT.TotalPaid AS DECIMAL(12,2))
+            ELSE 0 
+        END
     FROM dbo.ASSIGNMENT AS A
-    WHERE A.assignmentID IN
-    (
-        SELECT assignmentID FROM inserted
-        UNION
-        SELECT assignmentID FROM deleted
-    );
+    JOIN dbo.PROPOSAL AS PR ON A.proposalID = PR.proposalID
+    JOIN ProjectTotals AS PT ON PR.projectID = PT.projectID;
 END;
+GO
 
-INSERT INTO PAYMENT
-(paymentID, assignmentID, amount, status, [date], method)
+-- Test INSERT (uses projectID instead of assignmentID, and omits identity column paymentID)
+INSERT INTO PAYMENT (projectID, amount, status, [date], method)
 VALUES
-(1, 1, 30000, 'Completed', GETDATE(), 'Bank Transfer'),
-(2, 1, 20000, 'Completed', GETDATE(), 'Cash');
+(3, 30000, 'Completed', GETDATE(), 'Bank Transfer'),
+(3, 20000, 'Completed', GETDATE(), 'Cash');
 
 SELECT * FROM ASSIGNMENT;
+

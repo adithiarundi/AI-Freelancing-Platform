@@ -87,3 +87,83 @@ EXEC sp_CreateProject
 --verify the inserted newproject
 SELECT *FROM PROJECT
 WHERE title = 'AI Resume Screening System';
+
+
+-- MEMBER 04: STORED PROCEDURE 1
+-- Get all payments for a particular project
+
+
+CREATE OR ALTER PROCEDURE dbo.usp_GetProjectPayments
+    @ProjectID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        paymentID,
+        projectID,
+        amount,
+        [status],
+        [date],
+        [method]
+    FROM PAYMENT
+    WHERE projectID = @ProjectID;
+END;
+GO
+
+
+
+-- MEMBER 04: STORED PROCEDURE 2
+-- Add a new project tracking update
+
+
+CREATE OR ALTER PROCEDURE dbo.usp_UpdateProjectTracking
+    @ProjectID INT,
+    @ProjectStatus VARCHAR(30),
+    @ProgressPercentage INT,
+    @Description VARCHAR(1000)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Check whether the project exists
+    IF NOT EXISTS
+    (
+        SELECT 1
+        FROM PROJECT
+        WHERE projectID = @ProjectID
+    )
+    BEGIN
+        THROW 50001, 'Project does not exist.', 1;
+    END;
+
+    -- Validate project status
+    IF @ProjectStatus NOT IN
+       ('Open', 'In progress', 'Completed', 'Canceled')
+    BEGIN
+        THROW 50002, 'Invalid project status.', 1;
+    END;
+
+    -- Validate progress percentage
+    IF @ProgressPercentage < 0 OR @ProgressPercentage > 100
+    BEGIN
+        THROW 50003, 'Progress must be between 0 and 100.', 1;
+    END;
+
+    -- Insert tracking update
+    INSERT INTO PROJECT_TRACKING
+    (
+        projectID,
+        projectStatus,
+        progressPercentage,
+        statusDescription
+    )
+    VALUES
+    (
+        @ProjectID,
+        @ProjectStatus,
+        @ProgressPercentage,
+        @Description
+    );
+END;
+GO
