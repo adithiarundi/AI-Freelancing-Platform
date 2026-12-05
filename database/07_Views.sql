@@ -41,14 +41,6 @@ SELECT
     CONCAT(cu.Fname, '', cu.Lname)   AS ClientName,
     pr.UserID         AS FreelancerID,
     CONCAT(fu.Fname, '', fu.Lname)   AS FreelancerName,
-    p.title             AS ProjectTitle,
-    p.budget            AS ProjectBudget,
-    p.status            AS ProjectStatus,
-    p.clientID,
-    CONCAT(cu.Fname, ' ', cu.Lname) AS ClientName,
-    pr.UserID           AS FreelancerID,
-    CONCAT(fu.Fname, ' ', fu.Lname) AS FreelancerName,
-
     f.hourly_rate,
     CAST(
         ISNULL(
