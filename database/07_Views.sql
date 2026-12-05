@@ -38,9 +38,9 @@ SELECT
     p.budget AS ProjectBudget,
     p.status AS ProjectStatus,
     p.clientID,    
-    CONCAT(cu.Fname, '', cu.Lname)   AS ClientName,
-    pr.UserID         AS FreelancerID,
-    CONCAT(fu.Fname, '', fu.Lname)   AS FreelancerName,
+    CONCAT(cu.Fname, '', cu.Lname) AS ClientName,
+    pr.UserID AS FreelancerID,
+    CONCAT(fu.Fname, '', fu.Lname) AS FreelancerName,
     f.hourly_rate,
     CAST(
         ISNULL(
@@ -69,3 +69,5 @@ JOIN dbo.FREELANCER f ON f.UserID = pr.UserID
 JOIN dbo.[USER] fu ON fu.UserID = pr.UserID
 LEFT JOIN dbo.ASSIGNMENT a ON a.proposalID = pr.proposalID;
 GO
+
+SELECT * FROM vw_ProposalAssignmentSummary;
