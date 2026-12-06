@@ -126,3 +126,32 @@ LEFT JOIN (SELECT assignmentID, SUM(amount) AS TotalPaid
            FROM dbo.PAYMENT WHERE [status] = 'Completed'
            GROUP BY assignmentID) p ON p.assignmentID = a.assignmentID;
 
+--Validate reviews
+GO
+CREATE OR ALTER TRIGGER dbo.trg_Review_Validate
+ON dbo.REVIEW
+AFTER INSERT< UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.ASSIGNMENT a ON a.assignmentID = i.assignmentID WHERE a.[status] <> 'Completed')
+
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50401, 'Reviews can only be wriiten for completed assignments.', 1;
+    END;
+
+    IF EXISTS (SELECT 1 FROM inserted i 
+               JOIN dbo.ASSIGNMENT a ON a.assignmentID = i.assignmentID
+               JOIN dbo.PROPOSAL pr ON pr.proposalID = a.proposalID
+               JOIN dbo.PROJECT p ON p.projectID = pr.projectID
+               WHERE i.reviewerID <> pr.UserID AND i.reviewerID <> p.clientID)
+
+    BEGIN 
+        ROLLBACK TRANSACTION;
+        THROW 50402, 'The reviewer must be the freelancer or the client of this assignment.', 1;
+    END;
+END;
+GO
+
