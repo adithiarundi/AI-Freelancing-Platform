@@ -100,19 +100,30 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
+    IF NOT EXISTS (SELECT 1 FROM PROJECT WHERE projectID = @ProjectID)
+        THROW 50301, 'Project does not exist.', 1;
+
     SELECT
-        paymentID,
-        projectID,
-        amount,
-        [status],
-        [date],
-        [method]
-    FROM PAYMENT
-    WHERE projectID = @ProjectID;
+        p.paymentID,
+        pr.projectID,
+        a.assignmentID,
+        pr.UserID AS freelancerID,
+        CONCAT(u.Fname, '', u.Lname) AS freelancerName,
+        p.amount,
+        p.[status],
+        p.[date],
+        p.[method]
+        a.agreedAmount,
+        a.amountPaid,
+        a.outstandingAmount
+    FROM PAYMENT p
+    JOIN ASSIGNMENT a ON a.assignmentID = p.assignmentID
+    JOIN PROPOSAL pr ON pr.proposalID = a.proposalID
+    JOIN [USER] u ON u.UserID = pr.UserID
+    WHERE pr.projectID = @ProjectID;
+    ORDER BY p.[date], p.paymentID;
 END;
 GO
-
-
 
 -- MEMBER 04: STORED PROCEDURE 2
 -- Add a new project tracking update
