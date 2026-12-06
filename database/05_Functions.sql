@@ -37,10 +37,12 @@ AS
 BEGIN
     DECLARE @Total DECIMAL(12,2);
 
-    SELECT @Total = ISNULL(SUM(amount), 0)
-    FROM PAYMENT
+    SELECT @Total = ISNULL(SUM(p.amount), 0)
+    FROM PAYMENT p
+    JOIN ASSIGNMENT a ON a.assignmentID = p.assignmentID
+    JOIN PROPOSAL pr ON pr.proposalID = a.proposalID
     WHERE projectID = @ProjectID
-      AND [status] = 'Completed';
+      AND p.[status] = 'Completed';
 
     RETURN @Total;
 END;
