@@ -49,21 +49,22 @@ END;
 GO
 
  -- Calculate freelancer ratings UDF 02
+ go
 CREATE OR ALTER FUNCTION dbo.fn_AverageFreelancerRating
-(
-    @FreelancerID INT
-)
 RETURNS DECIMAL(4,2)
 AS
 BEGIN
     DECLARE @Average DECIMAL(4,2);
 
-    SELECT @Average = ISNULL(
-        AVG(CAST(rating AS DECIMAL(4,2))), 0
-    )
-    FROM REVIEW
-    WHERE freelancerID = @FreelancerID;
+    SELECT @Average = AVG(CASTR.(rating AS DECIMAL(4,2)))
+    FROM REVIEW R
+    JOIN ASSIGNMENT a ON a.assignmentID = r.assignmentID
+    JOIN PROPOSAL pr ON pr.proposalID = a.proposalID
+    JOIN PROJECT p ON p.projectID = pr.projectID
+    WHERE pr.UserID = @FreelancerID AND r.reviewerID = p.clientID;
 
-    RETURN @Average;
+    RETURN ISNULL(@Average, 0);
 END;
 GO
+
+
