@@ -103,3 +103,18 @@ FROM dbo.CLIENT c
 JOIN dbo.[USER] u ON u.UserID = c.UserID
 LEFT JOIN dbo.PROJECT p ON p.clientID = c.UserID
 GROUP BY c.UserID, u.Fname, u.Lname, c.client_type, c.organization_name;
+
+--Member 03: Mewni Kulathunga
+GO
+CREATE OR ALTER VIEW dbo.vw_FreelancerPerformance AS
+SELECT f.UserID AS FreelancerID, CONCAT(u.Fname, ' ', u.Lname) AS FreelancerName,
+       f.hourly_rate, f.experience_years,
+       (SELECT COUNT(*) FROM dbo.PROPOSAL pr WHERE pr.UserID = f.UserID) AS ProposalsSubmitted,
+       dbo.fn_FreelancerAcceptanceRate(f.UserID) AS AcceptanceRatePercent,
+       (SELECT COUNT(*) FROM dbo.ASSIGNMENT a JOIN dbo.PROPOSAL pr ON pr.proposalID = a.proposalID
+        WHERE pr.UserID = f.UserID AND a.[status] = 'Completed') AS CompletedAssignments,
+       (SELECT ISNULL(SUM(a.amountPaid), 0) FROM dbo.ASSIGNMENT a JOIN dbo.PROPOSAL pr ON pr.proposalID = a.proposalID
+        WHERE pr.UserID = f.UserID) AS TotalEarned,
+       dbo.fn_AverageFreelancerRating(f.UserID) AS AverageRating
+FROM dbo.FREELANCER f
+JOIN dbo.[USER] u ON u.UserID = f.UserID;
