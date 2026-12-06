@@ -72,3 +72,18 @@ LEFT JOIN dbo.ASSIGNMENT a ON a.proposalID = pr.proposalID;
 GO
 
 SELECT * FROM vw_ProposalAssignmentSummary;
+
+--Member 01: Teesha Udari 
+GO
+CREATE OR ALTER VIEW dbo.vw_ProjectPaymentSummary AS
+SELECT p.projectID, p.title, p.[status] AS ProjectStatus, p.budget,
+       CONCAT(u.Fname, ' ', u.Lname) AS ClientName,
+       COUNT(a.assignmentID) AS AssignmentCount,
+       ISNULL(SUM(CASE WHEN a.[status] <> 'Canceled' THEN a.agreedAmount ELSE 0 END), 0) AS TotalAgreed,
+       ISNULL(SUM(a.amountPaid), 0) AS TotalPaid,
+       ISNULL(SUM(CASE WHEN a.[status] <> 'Canceled' THEN a.outstandingAmount ELSE 0 END), 0) AS TotalOutstanding
+FROM dbo.PROJECT p
+JOIN dbo.[USER] u ON u.UserID = p.clientID
+LEFT JOIN dbo.PROPOSAL pr ON pr.projectID = p.projectID
+LEFT JOIN dbo.ASSIGNMENT a ON a.proposalID = pr.proposalID
+GROUP BY p.projectID, p.title, p.[status], p.budget, u.Fname, u.Lname;
