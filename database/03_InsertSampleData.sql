@@ -334,6 +334,38 @@ VALUES
 (9,40000.00,'Completed','2026-10-26','Credit Card'),
 (10,20000.00,'Failed','2026-10-27','Credit Card');
 
+-- Project 11: a second fully completed project so REVIEW has enough valid (Completed) assignments
+IF NOT EXISTS (SELECT 1 FROM PROJECT WHERE title = 'Customer Churn Prediction')
+BEGIN
+    INSERT INTO PROJECT (clientID, description, postDate, title, deadline, budget, status)
+    VALUES (14, 'Predict which subscription customers are likely to cancel', '2026-06-01',
+            'Customer Churn Prediction', '2026-09-30', 400000, 'Completed');
+
+    DECLARE @pid INT = SCOPE_IDENTITY();
+
+    INSERT INTO PROJECT_REQUIREMENT (projectID, description)
+    VALUES (@pid, 'The model must flag at-risk customers with at least 80% accuracy');
+
+    INSERT INTO PROJECT_AISKILL (projectID, skillID)
+    SELECT @pid, skillID FROM AISKILL
+    WHERE skillName IN ('Machine Learning', 'Predictive Modelling');
+
+    INSERT INTO PROPOSAL (projectID, UserID, estimated_days, cover_letter, submitted_date, status) VALUES
+    (@pid, 4,  55, 'I will build the churn models using gradient boosting and customer behaviour features.','2026-06-08','Accepted'),
+    (@pid, 12, 50, 'I can build the data pipeline and deploy the churn scoring service.','2026-06-09','Accepted');
+
+    INSERT INTO ASSIGNMENT (proposalID, startDate, endDate, status, agreedAmount, amountPaid, outstandingAmount)
+    SELECT proposalID, '2026-06-15', '2026-08-10', 'Completed', 200000.00, 200000.00, 0
+    FROM PROPOSAL WHERE projectID = @pid;
+
+    INSERT INTO PAYMENT (assignmentID, amount, [status], [date], [method])
+    SELECT a.assignmentID, 200000.00, 'Completed', '2026-08-12', 'Bank Transfer'
+    FROM ASSIGNMENT a JOIN PROPOSAL pr ON pr.proposalID = a.proposalID
+    WHERE pr.projectID = @pid;
+
+    INSERT INTO PROJECT_TRACKING (projectID, projectStatus, progressPercentage, statusDescription)
+    VALUES (@pid, 'Completed', 100, 'Churn prediction model delivered and accepted.');
+END;
 
 INSERT INTO REVIEW
 (projectID, clientID, freelancerID, rating, comment)
