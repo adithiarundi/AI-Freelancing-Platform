@@ -84,3 +84,12 @@ BEGIN
     RETURN ISNULL(@Average, 0);
 END;
 GO
+
+--Member 01: Teesha Udari- Platform fee UDF 04
+CREATE OR ALTER FUNCTION dbo.fn_CalculatePlatformFee (@Amount DECIMAL(12,2), @FeePercent DECIMAL(5,2))
+RETURNS DECIMAL(12,2)
+AS
+BEGIN
+    RETURN ROUND(@Amount * @FeePercent / 100.0, 2);
+END;
+GO
