@@ -393,19 +393,23 @@ INSERT INTO REVIEW (assignmentID, reviewerID, rating, comment, reviewDate) VALUE
 (@a12, 12,5,'Great collaboration and quick approvals.', '2026-08-13');
 
 
-INSERT INTO PROJECT_TRACKING
-(projectID, projectStatus, progressPercentage, statusDescription)
-VALUES
-(1,'Completed',100,'Chatbot development completed.'),
-(2,'In progress',60,'House price prediction model development.'),
-(3,'In progress',75,'Facial recognition testing.'),
-(4,'Open',0,'Project waiting to start.'),
-(5,'In progress',50,'Recommendation model development.'),
-(6,'Completed',100,'Speech recognition application delivered.'),
-(7,'In progress',80,'Fraud detection testing.'),
-(8,'Open',0,'Image classification project waiting to start.'),
-(9,'Canceled',0,'AI content generator project canceled.'),
-(10,'In progress',40,'Dashboard development underway.');
+INSERT INTO PROJECT_TRACKING (projectID, projectStatus, progressPercentage, updatedDate, statusDescription) VALUES
+(1,'Open',0,'2026-10-28', 'Project open for proposals.'),
+(2,' Open',0,'2026-11-02','Project open for proposals.'),
+(3,'Open',0,'2026-10-01','Project posted.'),
+(3,'In Progress',30, '2026-11-30','Model training started.'),
+(3,'In Progress',75,'2026-12-04','Facial recognition testing.'),
+(4,'Open',0, '2026-11-08','Project open for proposals.'),
+(5,'Open',0,'2026-11-12', 'Project open for proposals.'),
+(6,'Open',0,'2026-08-10','Project posted.'),
+(6,'In Progress', 50,'2026-09-30','Speech model trained.'),
+(6, 'Completed',100,'2026-11-04', 'Speech recognition application delivered.'),
+(7,'Open', 0,'2026-10-05', 'Project posted.'),
+(7,'In Progress',80,'2026-12-03', 'Fraud detection testing.'),
+(8, 'Open',0,'2026-11-15', 'Project open for proposals.'),
+(9,'Open',0, '2026-09-25','Project posted.'),
+(9,'Canceled',0,'2026-11-25','AI content generator project canceled.'),
+(10, 'Open',0,'2026-11-20', 'Project open for proposals.');
 
 --Member 01: Teesha Udari
 INSERT INTO COMPLAINT (UserID, AdminUserID, Description, Status, Raised_date) VALUES
