@@ -118,3 +118,14 @@ SELECT f.UserID AS FreelancerID, CONCAT(u.Fname, ' ', u.Lname) AS FreelancerName
        dbo.fn_AverageFreelancerRating(f.UserID) AS AverageRating
 FROM dbo.FREELANCER f
 JOIN dbo.[USER] u ON u.UserID = f.UserID;
+
+--Member 04: Chavini Dinisha
+GO
+CREATE OR ALTER VIEW dbo.vw_RevenueByMonth AS
+SELECT YEAR(p.[date]) AS PaymentYear, MONTH(p.[date]) AS PaymentMonth,
+       COUNT(*) AS PaymentCount, SUM(p.amount) AS TotalReceived,
+       SUM(dbo.fn_CalculatePlatformFee(p.amount, 10.00)) AS PlatformFee
+FROM dbo.PAYMENT p
+WHERE p.[status] = 'Completed'
+GROUP BY YEAR(p.[date]), MONTH(p.[date]);
+GO
