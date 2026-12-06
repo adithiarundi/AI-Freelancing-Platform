@@ -171,7 +171,7 @@ CREATE TABLE PAYMENT
         CHECK (amount > 0),
 
     CONSTRAINT CHK_PAYMENT_STATUS
-        CHECK ([status] IN ('Pending','Completed','Failed','Refunded'))
+        CHECK ([status] IN ('Pending','Completed','Failed','Refunded')),
 
     CONSTRAINT CHK_PAYMENT_METHOD
         CHECK ([method] IN ('Bank Transfer', 'Credit Card', 'Cash'))

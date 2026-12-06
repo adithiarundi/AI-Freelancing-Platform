@@ -50,13 +50,13 @@ GO
 
  -- Calculate freelancer ratings UDF 02
  go
-CREATE OR ALTER FUNCTION dbo.fn_AverageFreelancerRating
+CREATE OR ALTER FUNCTION dbo.fn_AverageFreelancerRating (@FreelancerID INT)
 RETURNS DECIMAL(4,2)
 AS
 BEGIN
     DECLARE @Average DECIMAL(4,2);
 
-    SELECT @Average = AVG(CASTR.(rating AS DECIMAL(4,2)))
+    SELECT @Average = AVG(CAST(r.rating AS DECIMAL(4,2)))
     FROM REVIEW R
     JOIN ASSIGNMENT a ON a.assignmentID = r.assignmentID
     JOIN PROPOSAL pr ON pr.proposalID = a.proposalID

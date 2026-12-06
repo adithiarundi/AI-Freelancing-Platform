@@ -108,11 +108,11 @@ BEGIN
         pr.projectID,
         a.assignmentID,
         pr.UserID AS freelancerID,
-        CONCAT(u.Fname, '', u.Lname) AS freelancerName,
+        CONCAT(u.Fname, ' ', u.Lname) AS freelancerName,
         p.amount,
         p.[status],
         p.[date],
-        p.[method]
+        p.[method],
         a.agreedAmount,
         a.amountPaid,
         a.outstandingAmount
@@ -120,7 +120,7 @@ BEGIN
     JOIN ASSIGNMENT a ON a.assignmentID = p.assignmentID
     JOIN PROPOSAL pr ON pr.proposalID = a.proposalID
     JOIN [USER] u ON u.UserID = pr.UserID
-    WHERE pr.projectID = @ProjectID;
+    WHERE pr.projectID = @ProjectID
     ORDER BY p.[date], p.paymentID;
 END;
 GO

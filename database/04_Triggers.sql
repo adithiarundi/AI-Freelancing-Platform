@@ -130,7 +130,7 @@ LEFT JOIN (SELECT assignmentID, SUM(amount) AS TotalPaid
 GO
 CREATE OR ALTER TRIGGER dbo.trg_Review_Validate
 ON dbo.REVIEW
-AFTER INSERT< UPDATE
+AFTER INSERT, UPDATE
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -139,7 +139,7 @@ BEGIN
 
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50401, 'Reviews can only be wriiten for completed assignments.', 1;
+        THROW 50401, 'Reviews can only be written for completed assignments.', 1;
     END;
 
     IF EXISTS (SELECT 1 FROM inserted i 

@@ -374,7 +374,7 @@ INSERT INTO REVIEW (assignmentID, reviewerID, rating, comment, reviewDate) VALUE
 (4, 17,4,'Good transcription clean-up, only minor revisions needed.', '2026-10-26'),
 (4, 2,4, 'Responsive client and feedback was clear and timely.', '2026-10-27'),
 (5, 17,5,'Solid ML pipeline and a smooth deployment.','2026-11-05'),
-(5, 12 3,'Scope grew during the project, but the final payment was on time.','2026-11-06');
+(5, 12, 3,'Scope grew during the project, but the final payment was on time.','2026-11-06');
 
 -- Project 11 (Customer Churn Prediction, client 14)
 DECLARE @a4  INT = (SELECT a.assignmentID FROM ASSIGNMENT a
