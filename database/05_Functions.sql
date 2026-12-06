@@ -1,7 +1,7 @@
 -- Member 03: Mewni Kulathunga - UDF 1
 -- Acceptance Rate
 GO 
-CREATE OR ALTER FUNCTION dbo.fn_FreelancerAcceptenceRate (@FreelancerID INT)
+CREATE OR ALTER FUNCTION dbo.fn_FreelancerAcceptanceRate (@FreelancerID INT)
 RETURNS DECIMAL(5,2)
 AS 
 BEGIN
