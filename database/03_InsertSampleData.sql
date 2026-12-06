@@ -413,15 +413,15 @@ INSERT INTO PROJECT_TRACKING (projectID, projectStatus, progressPercentage, upda
 
 --Member 01: Teesha Udari
 INSERT INTO COMPLAINT (UserID, AdminUserID, Description, Status, Raised_date) VALUES
-(3, 8, 'Payment of 15,000 for the Customer Sentiment Analysis project failed, but the amount was debited from my account.','Resolved','2026-11-05'),
+(3, 8, 'A payment of 20,000 for the AI Content Generator project failed, but the amount was debited from my account.','Resolved','2026-11-05'),
 (3,11, 'The AI Content Generator project was canceled, yet a completed payment of 40,000 was recorded. Requesting a review and refund.','In Review','2026-11-20'),
-(14,11,'The refund for the Image Classification payment shows as Refunded, but I have not received the money.','Resolved','2026-11-12'),
+(14,11,'My bank statement shows the final payment for my Customer Churn Prediction project was charged twice. Please check.','Resolved','2026-11-12'),
 (20,8, 'The client canceled my assignment on the AI Content Generator project without notice, after I had already started work.','In Review','2026-11-25'),
-(2, NULL,'My proposal on the Financial Fraud Detection project has had no response from the client for several weeks.','Open', '2026-12-02'),
+(2, NULL,'My proposal on the E-Commerce AI Chatbot project has had no response from the client for several weeks.','Open', '2026-12-02'),
 (9,NULL,'Delivery on the Facial Recognition System is progressing more slowly than the estimated days in the accepted proposal.','Open', '2026-12-03'),
 (6,11,'The client has not answered my requirement clarification questions on the Facial Recognition System project.', 'In Review', '2026-11-28'),
 (18, 8,'My freelancer account was set to Inactive by mistake. Please review and reactivate it.','In Review', '2026-11-30'),
 (17,8, 'The final Speech Recognition Application was delivered without user documentation.', 'Rejected','2026-11-10'),
-(12,11,'My payment for the Speech Recognition Application is still Pending although my assignment was completed.','In Review','2026-11-15'),
+(12,11,'My Speech Recognition payment shows as completed, but the funds have not reached my bank account.','In Review','2026-11-15'),
 (19, NULL,'One proposal on my project appears to reuse a cover letter copied from another freelancer.', 'Open', '2026-12-04'),
-(7, 8,'My House Price Prediction project has received no proposals for weeks. Please help promote it.','Resolved','2026-11-18');
+(7, 8,'Several freelancers contacted me outside the platform about my House Price Prediction project. Please investigate.','Resolved','2026-11-18');
