@@ -38,10 +38,11 @@ SELECT
     p.budget AS ProjectBudget,
     p.status AS ProjectStatus,
     p.clientID,    
-    CONCAT(cu.Fname, '', cu.Lname) AS ClientName,
+    CONCAT(cu.Fname, ' ', cu.Lname) AS ClientName,
     pr.UserID AS FreelancerID,
-    CONCAT(fu.Fname, '', fu.Lname) AS FreelancerName,
+    CONCAT(fu.Fname, ' ', fu.Lname) AS FreelancerName,
     f.hourly_rate,
+    dbo.fn_FreelancerAcceptanceRate(pr.UserID) AS FreelancerAcceptanceRate,
     CAST(
         ISNULL(
             (SELECT SUM(CASE WHEN p2.status = 'Accepted' THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0)
