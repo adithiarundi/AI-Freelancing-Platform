@@ -254,7 +254,7 @@ BEGIN
 END;
 GO
 
---Member 01: Accepting a proposal for assignment
+--Member 01: Teesha Udari - Accepting a proposal for assignment
 CREATE OR ALTER PROCEDURE dbo.usp_AcceptProposal
     @ProposalID INT, @ClientID INT, @StartDate DATE, @EndDate DATE, @AgreedAmount DECIMAL(12,2)
 AS
@@ -290,4 +290,19 @@ BEGIN
     SELECT a.assignmentID, a.proposalID, a.[status] AS AssignmentStatus, a.agreedAmount, p.[status] AS ProjectStatus
     FROM ASSIGNMENT a JOIN PROPOSAL pr ON pr.proposalID = a.proposalID JOIN PROJECT p ON p.projectID = pr.projectID
     WHERE a.proposalID = @ProposalID;
+END;
+
+-- Member 02: Adithi Arundi - Rejecting a proposal
+GO
+CREATE OR ALTER PROCEDURE dbo.usp_RejectProposal @ProposalID INT, @ClientID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF NOT EXISTS (SELECT 1 FROM PROPOSAL pr JOIN PROJECT p ON p.projectID = pr.projectID
+                   WHERE pr.proposalID = @ProposalID AND p.clientID = @ClientID)
+        THROW 50511, 'Proposal not found for this client.', 1;
+    IF NOT EXISTS (SELECT 1 FROM PROPOSAL WHERE proposalID = @ProposalID AND [status] = 'Pending')
+        THROW 50512, 'Only Pending proposals can be rejected.', 1;
+    UPDATE PROPOSAL SET [status] = 'Rejected' WHERE proposalID = @ProposalID;
+    SELECT proposalID,[status] FROM PROPOSAL WHERE proposalID = @ProposalID;
 END;
