@@ -326,3 +326,23 @@ BEGIN
     SELECT SCOPE_IDENTITY() AS NewPaymentID, agreedAmount, amountPaid, outstandingAmount
     FROM ASSIGNMENT WHERE assignmentID = @AssignmentID;
 END;
+
+--Member 04: Chavini Dinisha - Finding freelancers for projects
+GO
+CREATE OR ALTER PROCEDURE dbo.usp_FindFreelancersForProject @ProjectID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF NOT EXISTS (SELECT 1 FROM PROJECT WHERE projectID = @ProjectID)
+        THROW 50911, 'Project does not exist.', 1;
+    SELECT f.UserID AS FreelancerID, CONCAT(u.Fname, ' ', u.Lname) AS FreelancerName, f.hourly_rate,
+           COUNT(DISTINCT ps.skillID) AS MatchedSkills,
+           (SELECT COUNT(*) FROM PROJECT_AISKILL WHERE projectID = @ProjectID) AS RequiredSkills,
+           dbo.fn_AverageFreelancerRating(f.UserID) AS AverageRating
+    FROM FREELANCER f
+    JOIN [USER] u ON u.UserID = f.UserID AND u.Account_Status = 'Active'
+    JOIN FREELANCER_AISKILL fs ON fs.freelancerUserID = f.UserID
+    JOIN PROJECT_AISKILL ps ON ps.skillID = fs.skillID AND ps.projectID = @ProjectID
+    GROUP BY f.UserID, u.Fname, u.Lname, f.hourly_rate
+    ORDER BY MatchedSkills DESC, AverageRating DESC;
+END;
