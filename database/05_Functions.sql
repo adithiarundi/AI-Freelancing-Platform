@@ -22,7 +22,7 @@ END;
 GO
 
 
-SELECT UserID, dbo.fn_FreelancerAcceptenceRate(UserID) AS AcceptanceRatePercent
+SELECT UserID, dbo.fn_FreelancerAcceptanceRate(UserID) AS AcceptanceRatePercent
 FROM FREELANCER;
 
 --Member 04: Chavini Dinisha
