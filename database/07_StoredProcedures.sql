@@ -306,3 +306,23 @@ BEGIN
     UPDATE PROPOSAL SET [status] = 'Rejected' WHERE proposalID = @ProposalID;
     SELECT proposalID,[status] FROM PROPOSAL WHERE proposalID = @ProposalID;
 END;
+
+--Member 03: Mewni Kulathunga - Record payments
+GO
+CREATE OR ALTER PROCEDURE dbo.usp_RecordPayment
+    @AssignmentID INT, @Amount DECIMAL(12,2), @Method VARCHAR(50), @Status VARCHAR(30) = 'Pending'
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @AStatus VARCHAR(100);
+    SELECT @AStatus = [status] FROM ASSIGNMENT WHERE assignmentID = @AssignmentID;
+    IF @AStatus IS NULL THROW 50901,'Assignment does not exist.', 1;
+    IF @AStatus = 'Canceled' THROW 50902,'Payments cannot be recorded for a canceled assignment.', 1;
+    IF @Amount IS NULL OR @Amount <= 0 THROW 50903,'Amount must be greater than zero.', 1;
+
+    INSERT INTO PAYMENT (assignmentID, amount, [status], [date], [method])
+    VALUES (@AssignmentID, @Amount, @Status, GETDATE(), @Method);  
+
+    SELECT SCOPE_IDENTITY() AS NewPaymentID, agreedAmount, amountPaid, outstandingAmount
+    FROM ASSIGNMENT WHERE assignmentID = @AssignmentID;
+END;
