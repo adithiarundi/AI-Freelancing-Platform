@@ -159,18 +159,25 @@ CREATE TABLE ASSIGNMENT (
 CREATE TABLE PAYMENT
 (
     paymentID INT IDENTITY(1,1) PRIMARY KEY,
-    projectID INT NOT NULL,
+    assignmentID INT NOT NULL,
     amount DECIMAL(12,2) NOT NULL,
     [status] VARCHAR(30) NOT NULL DEFAULT 'Pending',
     [date] DATETIME DEFAULT GETDATE(),
     [method] VARCHAR(50) NOT NULL,
+
+    CONSTRAINT FK_PAYMENT_ASSIGNMENT FOREIGN KEY (assignmentID) REFERENCES ASSIGNMENT(assignmentID),
 
     CONSTRAINT CHK_PAYMENT_AMOUNT
         CHECK (amount > 0),
 
     CONSTRAINT CHK_PAYMENT_STATUS
         CHECK ([status] IN ('Pending','Completed','Failed','Refunded'))
+
+    CONSTRAINT CHK_PAYMENT_METHOD
+        CHECK ([method] IN ('Bank Transfer', 'Credit Card', 'Cash'))
 );
+
+CREATE INDEX IX_PAYMENT_assignment ON PAYMENT(assignmentID);
 
 CREATE TABLE REVIEW
 (
