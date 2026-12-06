@@ -253,3 +253,41 @@ BEGIN
     FROM COMPLAINT WHERE complaintID = @ComplaintID;
 END;
 GO
+
+--Member 01: Accepting a proposal for assignment
+CREATE OR ALTER PROCEDURE dbo.usp_AcceptProposal
+    @ProposalID INT, @ClientID INT, @StartDate DATE, @EndDate DATE, @AgreedAmount DECIMAL(12,2)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    DECLARE @ProjectID INT, @PStatus VARCHAR(100), @FreelancerID INT,
+            @ProjectStatus VARCHAR(50), @Budget DECIMAL(12,2), @OwnerID INT;
+
+    SELECT @ProjectID = pr.projectID, @PStatus = pr.[status], @FreelancerID = pr.UserID,
+           @ProjectStatus = p.[status], @Budget = p.budget, @OwnerID = p.clientID
+    FROM PROPOSAL pr JOIN PROJECT p ON p.projectID = pr.projectID
+    WHERE pr.proposalID = @ProposalID;
+
+    IF @ProjectID IS NULL THROW 50501,'Proposal does not exist.', 1;
+    IF @OwnerID <> @ClientID THROW 50502,'Only the client who posted the project can accept its proposals.', 1;
+    IF @PStatus <> 'Pending' THROW 50503, 'Only Pending proposals can be accepted.', 1;
+    IF @ProjectStatus NOT IN ('Open', 'In Progress') THROW 50504,'The project is no longer taking freelancers.', 1;
+    IF @EndDate < @StartDate THROW 50505, 'End date cannot be before the start date.', 1;
+    IF @AgreedAmount IS NULL OR @AgreedAmount <= 0 THROW 50506, 'Agreed amount must be greater than zero.', 1;
+    IF NOT EXISTS (SELECT 1 FROM [USER] WHERE UserID = @FreelancerID AND Account_Status = 'Active')
+        THROW 50507, 'The freelancer account is not active.', 1;
+    IF (SELECT ISNULL(SUM(a.agreedAmount), 0) FROM ASSIGNMENT a JOIN PROPOSAL x ON x.proposalID = a.proposalID
+        WHERE x.projectID = @ProjectID AND a.[status] <> 'Canceled') + @AgreedAmount > @Budget
+        THROW 50508, 'Total agreed amounts would exceed the project budget.', 1;
+
+    BEGIN TRANSACTION;
+        UPDATE PROPOSAL SET [status] = 'Accepted' WHERE proposalID = @ProposalID;
+        INSERT INTO ASSIGNMENT (proposalID, startDate, endDate, [status], agreedAmount, amountPaid, outstandingAmount)
+        VALUES (@ProposalID, @StartDate, @EndDate, 'Assigned', @AgreedAmount, 0, @AgreedAmount);
+    COMMIT TRANSACTION;
+
+    SELECT a.assignmentID, a.proposalID, a.[status] AS AssignmentStatus, a.agreedAmount, p.[status] AS ProjectStatus
+    FROM ASSIGNMENT a JOIN PROPOSAL pr ON pr.proposalID = a.proposalID JOIN PROJECT p ON p.projectID = pr.projectID
+    WHERE a.proposalID = @ProposalID;
+END;
