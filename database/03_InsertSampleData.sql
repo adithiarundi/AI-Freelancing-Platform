@@ -370,10 +370,10 @@ END;
 -- Project 6 (Speech Recognition, client 17)
 INSERT INTO REVIEW (assignmentID, reviewerID, rating, comment, reviewDate) VALUES
 (3,17,5,'Excellent speech recognition work, delivered ahead of schedule.','2026-10-16'),
-(3, 18, 5,'Clear requirements and prompt payment. A pleasure to work with.','2026-10-17'),
-(4, 17,4,'Good transcription clean-up, only minor revisions needed.', '2026-10-26'),
-(4, 2,4, 'Responsive client and feedback was clear and timely.', '2026-10-27'),
-(5, 17,5,'Solid ML pipeline and a smooth deployment.','2026-11-05'),
+(3,18, 5,'Clear requirements and prompt payment. A pleasure to work with.','2026-10-17'),
+(4,17,4,'Good transcription clean-up, only minor revisions needed.', '2026-10-26'),
+(4,2,4, 'Responsive client and feedback was clear and timely.', '2026-10-27'),
+(5,17,5,'Solid ML pipeline and a smooth deployment.','2026-11-05'),
 (5, 12, 3,'Scope grew during the project, but the final payment was on time.','2026-11-06');
 
 -- Project 11 (Customer Churn Prediction, client 14)
@@ -395,7 +395,7 @@ INSERT INTO REVIEW (assignmentID, reviewerID, rating, comment, reviewDate) VALUE
 
 INSERT INTO PROJECT_TRACKING (projectID, projectStatus, progressPercentage, updatedDate, statusDescription) VALUES
 (1,'Open',0,'2026-10-28', 'Project open for proposals.'),
-(2,' Open',0,'2026-11-02','Project open for proposals.'),
+(2,'Open',0,'2026-11-02','Project open for proposals.'),
 (3,'Open',0,'2026-10-01','Project posted.'),
 (3,'In Progress',30, '2026-11-30','Model training started.'),
 (3,'In Progress',75,'2026-12-04','Facial recognition testing.'),
