@@ -70,7 +70,8 @@ CREATE TABLE AISERVICE (
 	serviceID INT IDENTITY (1,1) PRIMARY KEY NOT NULL,
 	serviceName VARCHAR (5000) NOT NULL,
 	description VARCHAR (4000),
-	category VARCHAR(4000) NOT NULL
+	category VARCHAR(4000) NOT NULL,
+    CONSTRAINT CK_AISERVICE_category CHECK (category IN ('Machine Learning','Deep Learning','NLP','Computer Vision','Generative AI','Data Analytics'))
 );
 
 CREATE TABLE PROJECT(
