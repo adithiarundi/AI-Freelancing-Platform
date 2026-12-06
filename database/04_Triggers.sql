@@ -155,3 +155,75 @@ BEGIN
 END;
 GO
 
+--Member 01: Teesha Udari
+-- Block changing Role once a profile row exists 
+CREATE OR ALTER TRIGGER dbo.trg_User_BlockRoleChange ON dbo.[USER] AFTER UPDATE AS
+BEGIN
+    SET NOCOUNT ON;
+    IF UPDATE(Role) AND EXISTS (
+        SELECT 1 FROM inserted i JOIN deleted d ON d.UserID = i.UserID
+        WHERE i.Role <> d.Role AND (
+              EXISTS (SELECT 1 FROM dbo.CLIENT WHERE UserID = i.UserID)
+           OR EXISTS (SELECT 1 FROM dbo.FREELANCER WHERE UserID = i.UserID)
+           OR EXISTS (SELECT 1 FROM dbo.ADMIN WHERE UserID = i.UserID)
+           OR EXISTS (SELECT 1 FROM dbo.MANAGER WHERE UserID = i.UserID)))
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50014, 'The role cannot be changed once the user has a role profile.', 1;
+    END;
+END;
+GO
+
+--Member 02: Adithi Arundi
+-- Proposals only for Open projects, by active freelancers, not before the project was posted
+CREATE OR ALTER TRIGGER dbo.trg_Proposal_ValidateInsert ON dbo.PROPOSAL AFTER INSERT AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.PROJECT p ON p.projectID = i.projectID WHERE p.[status] <> 'Open')
+    BEGIN ROLLBACK TRANSACTION; THROW 50601, 'Proposals can only be submitted to Open projects.', 1; END;
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.[USER] u ON u.UserID = i.UserID WHERE u.Account_Status <> 'Active')
+    BEGIN ROLLBACK TRANSACTION; THROW 50602, 'Inactive freelancers cannot submit proposals.', 1; END;
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.PROJECT p ON p.projectID = i.projectID WHERE i.submitted_date < p.postDate)
+    BEGIN ROLLBACK TRANSACTION; THROW 50603, 'A proposal cannot be submitted before the project was posted.', 1; END;
+END;
+GO
+
+-- Member 03: Mewni Kulathunga
+-- Assignments only from Accepted proposals 
+CREATE OR ALTER TRIGGER dbo.trg_Assignment_Validate ON dbo.ASSIGNMENT AFTER INSERT AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.PROPOSAL pr ON pr.proposalID = i.proposalID WHERE pr.[status] <> 'Accepted')
+    BEGIN ROLLBACK TRANSACTION; THROW 50701, 'An assignment can only be created from an Accepted proposal.', 1; END;
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.PROPOSAL pr ON pr.proposalID = i.proposalID WHERE i.startDate < pr.submitted_date)
+    BEGIN ROLLBACK TRANSACTION; THROW 50702, 'An assignment cannot start before its proposal was submitted.', 1; END;
+END;
+GO
+
+-- Member 04: Chavini Dinisha
+-- Keep PROJECT.status in step with its assignments (the brief's example trigger)
+CREATE OR ALTER TRIGGER dbo.trg_Assignment_SyncProjectStatus ON dbo.ASSIGNMENT AFTER INSERT, UPDATE AS
+BEGIN
+    SET NOCOUNT ON;
+    ;WITH Affected AS (
+        SELECT DISTINCT pr.projectID
+        FROM inserted i JOIN dbo.PROPOSAL pr ON pr.proposalID = i.proposalID
+    ), Summary AS (
+        SELECT af.projectID,
+               SUM(CASE WHEN a.[status] <> 'Canceled' THEN 1 ELSE 0 END) AS ActiveCount,
+               SUM(CASE WHEN a.[status] = 'Completed' THEN 1 ELSE 0 END) AS DoneCount
+        FROM Affected af
+        JOIN dbo.PROPOSAL pr ON pr.projectID = af.projectID
+        JOIN dbo.ASSIGNMENT a ON a.proposalID = pr.proposalID
+        GROUP BY af.projectID)
+    UPDATE p
+    SET [status] = x.NewStatus
+    FROM dbo.PROJECT p
+    JOIN Summary s ON s.projectID = p.projectID
+    CROSS APPLY (SELECT CASE WHEN s.ActiveCount = 0 THEN 'Open'
+                             WHEN s.DoneCount = s.ActiveCount THEN 'Completed'
+                             ELSE 'In Progress' END AS NewStatus) x
+    WHERE p.[status] IN ('Open', 'In Progress') AND p.[status] <> x.NewStatus;
+END;
+GO
+
