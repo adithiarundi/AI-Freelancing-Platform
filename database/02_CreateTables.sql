@@ -182,13 +182,15 @@ CREATE INDEX IX_PAYMENT_assignment ON PAYMENT(assignmentID);
 CREATE TABLE REVIEW
 (
     reviewID INT IDENTITY(1,1) PRIMARY KEY,
-    projectID INT NOT NULL,
-    clientID INT NOT NULL,
-    freelancerID INT NOT NULL,
+    assignmentID INT NOT NULL,
+    reviewerID INT NOT NULL,
     rating INT NOT NULL,
     comment VARCHAR(1000),
     reviewDate DATETIME DEFAULT GETDATE(),
 
+    CONSTRAINT FK_REVIEW_ASSIGNMENT FOREIGN KEY (assignmentID) REFERENCES ASSIGNMENT(assignmentID),
+    CONSTRAINT FK_REVIEW_REVIEWER FOREIGN KEY (reviewerID) REFERENCES [USER](UserID),
+    CONSTRAINT UQ_REVIEW_assignment_reviewer UNIQUE (assignmentID, reviewerID),
     CONSTRAINT CHK_REVIEW_RATING
         CHECK (rating BETWEEN 1 AND 5)
 );
