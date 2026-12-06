@@ -83,10 +83,10 @@ CREATE TABLE PROJECT(
 	deadline DATE NOT NULL,
 	budget DECIMAL(12,2) NOT NULL,
 	status VARCHAR (4000) DEFAULT 'Open',
-	FOREIGN KEY(clientID) REFERENCES CLIENT(UserID),
-    CHECK (budget >= 0),
-    CHECK (status IN ('Open', 'In Progress','Completed','Canceled')),
-    CHECK (deadline >= postDate)
+	CONSTRAINT FK_PROJECT_CLIENT FOREIGN KEY(clientID) REFERENCES CLIENT(UserID),
+    CONSTRAINT CK_PROJECT_Budget CHECK (budget >= 0),
+    CONSTRAINT CK_PROJECT_Status CHECK (status IN ('Open', 'In Progress','Completed','Canceled')),
+    CONSTRAINT CK_PROJECT_Deadline CHECK (deadline >= postDate)
 );
 
 CREATE TABLE PROJECT_REQUIREMENT(
