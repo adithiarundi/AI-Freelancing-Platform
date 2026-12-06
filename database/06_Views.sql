@@ -87,3 +87,19 @@ JOIN dbo.[USER] u ON u.UserID = p.clientID
 LEFT JOIN dbo.PROPOSAL pr ON pr.projectID = p.projectID
 LEFT JOIN dbo.ASSIGNMENT a ON a.proposalID = pr.proposalID
 GROUP BY p.projectID, p.title, p.[status], p.budget, u.Fname, u.Lname;
+
+-- Member 02: Adithi Arundi
+GO
+CREATE OR ALTER VIEW dbo.vw_ClientProjectSummary AS
+SELECT c.UserID AS ClientID, CONCAT(u.Fname, ' ', u.Lname) AS ClientName, c.client_type, c.organization_name,
+       COUNT(p.projectID) AS TotalProjects,
+       SUM(CASE WHEN p.[status] = 'Open' THEN 1 ELSE 0 END) AS OpenProjects,
+       SUM(CASE WHEN p.[status] = 'In Progress' THEN 1 ELSE 0 END) AS InProgressProjects,
+       SUM(CASE WHEN p.[status] = 'Completed' THEN 1 ELSE 0 END) AS CompletedProjects,
+       SUM(CASE WHEN p.[status] = 'Canceled' THEN 1 ELSE 0 END) AS CanceledProjects,
+       ISNULL(SUM(p.budget), 0) AS TotalBudget,
+       dbo.fn_AverageClientRating(c.UserID) AS AverageRating
+FROM dbo.CLIENT c
+JOIN dbo.[USER] u ON u.UserID = c.UserID
+LEFT JOIN dbo.PROJECT p ON p.clientID = c.UserID
+GROUP BY c.UserID, u.Fname, u.Lname, c.client_type, c.organization_name;
