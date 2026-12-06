@@ -106,16 +106,16 @@ INSERT INTO AISERVICE(serviceName,description,category) VALUES
 ('Sentiment Analysis', 'Identification of opinions in text', 'NLP');
 
 INSERT INTO PROJECT(clientID,description,postDate,title,deadline,budget,status) VALUES
-(1, 'Develop an AI chatbot for an online store', GETDATE(), 'E-Commerce AI Chatbot', '2027-01-30', 500000, 'Open'),
-(7, 'Predict house prices using historical data', GETDATE(), 'House Price Prediction', '2027-02-15', 750000, 'Open'),
-(9, 'Build a facial recognition application', GETDATE(), 'Facial Recognition System', '2027-02-20', 900000, 'In Progress'),
-(3, 'Analyse customer reviews and opinions', GETDATE(), 'Customer Sentiment Analysis', '2027-03-01', 450000, 'Open'),
-(1, 'Create a product recommendation system', GETDATE(), 'Product Recommendation System', '2027-03-10', 800000, 'Open'),
-(17, 'Develop a speech recognition application', GETDATE(), 'Speech Recognition Application', '2027-03-15', 650000, 'Completed'),
-(19, 'Detect fraudulent financial transactions', GETDATE(), 'Financial Fraud Detection', '2027-03-20', 1000000, 'In Progress'),
-(14, 'Classify images using deep learning', GETDATE(), 'Image Classification', '2027-04-01', 550000, 'Open'),
-(3, 'Generate marketing content using AI', GETDATE(), 'AI Content Generator', '2027-04-10', 600000, 'Canceled'),
-(7, 'Build an interactive business dashboard', GETDATE(), 'Business Intelligence Dashboard', '2027-04-20', 700000, 'Open');
+(1, 'Develop an AI chatbot for an online store', '2026-10-28', 'E-Commerce AI Chatbot', '2027-01-30', 500000, 'Open'),
+(7, 'Predict house prices using historical data', '2026-11-02', 'House Price Prediction', '2027-02-15', 750000, 'Open'),
+(9, 'Build a facial recognition application', '2026-10-01', 'Facial Recognition System', '2027-02-20', 900000, 'In Progress'),
+(3, 'Analyse customer reviews and opinions', '2026-11-08', 'Customer Sentiment Analysis', '2027-03-01', 450000, 'Open'),
+(1, 'Create a product recommendation system', '2026-11-12', 'Product Recommendation System', '2027-03-10', 800000, 'Open'),
+(17, 'Develop a speech recognition application', '2026-08-10', 'Speech Recognition Application', '2027-03-15', 650000, 'Completed'),
+(19, 'Detect fraudulent financial transactions', '2026-10-05', 'Financial Fraud Detection', '2027-03-20', 1000000, 'In Progress'),
+(14, 'Classify images using deep learning', '2026-11-15', 'Image Classification', '2027-04-01', 550000, 'Open'),
+(3, 'Generate marketing content using AI', '2026-09-25', 'AI Content Generator', '2027-04-10', 600000, 'Canceled'),
+(7, 'Build an interactive business dashboard', '2026-11-20', 'Business Intelligence Dashboard', '2027-04-20', 700000, 'Open');
 
 INSERT INTO PROJECT_REQUIREMENT (projectID, description)
 SELECT projectID, 'The system must provide an easy-to-use interface'
