@@ -294,7 +294,9 @@ END;
 
 -- Member 02: Adithi Arundi - Rejecting a proposal
 GO
-CREATE OR ALTER PROCEDURE dbo.usp_RejectProposal @ProposalID INT, @ClientID INT
+CREATE OR ALTER PROCEDURE dbo.usp_RejectProposal 
+    @ProposalID INT, 
+    @ClientID INT
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -310,7 +312,10 @@ END;
 --Member 03: Mewni Kulathunga - Record payments
 GO
 CREATE OR ALTER PROCEDURE dbo.usp_RecordPayment
-    @AssignmentID INT, @Amount DECIMAL(12,2), @Method VARCHAR(50), @Status VARCHAR(30) = 'Pending'
+    @AssignmentID INT, 
+    @Amount DECIMAL(12,2), 
+    @Method VARCHAR(50), 
+    @Status VARCHAR(30) = 'Pending'
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -329,7 +334,8 @@ END;
 
 --Member 04: Chavini Dinisha - Finding freelancers for projects
 GO
-CREATE OR ALTER PROCEDURE dbo.usp_FindFreelancersForProject @ProjectID INT
+CREATE OR ALTER PROCEDURE dbo.usp_FindFreelancersForProject 
+    @ProjectID INT
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -346,3 +352,23 @@ BEGIN
     GROUP BY f.UserID, u.Fname, u.Lname, f.hourly_rate
     ORDER BY MatchedSkills DESC, AverageRating DESC;
 END;
+
+-- Member 02: Adithi Arundi - Revenue reports
+GO
+CREATE OR ALTER PROCEDURE dbo.usp_RevenueReport 
+    @FromDate DATE = NULL, 
+    @ToDate DATE = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT YEAR(p.[date]) AS PaymentYear, MONTH(p.[date]) AS PaymentMonth, p.[method] AS PaymentMethod,
+           COUNT(*) AS PaymentCount, SUM(p.amount) AS TotalReceived,
+           SUM(dbo.fn_CalculatePlatformFee(p.amount, 10.00)) AS PlatformFee
+    FROM PAYMENT p
+    WHERE p.[status] = 'Completed'
+      AND (@FromDate IS NULL OR p.[date] >= @FromDate)
+      AND (@ToDate IS NULL OR p.[date] < DATEADD(DAY, 1, @ToDate))
+    GROUP BY YEAR(p.[date]), MONTH(p.[date]), p.[method]
+    ORDER BY PaymentYear, PaymentMonth, PaymentMethod;
+END;
+GO
