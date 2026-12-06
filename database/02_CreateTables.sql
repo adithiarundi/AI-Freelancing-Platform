@@ -28,7 +28,8 @@ CREATE TABLE CLIENT (
     organization_name VARCHAR(200),
     client_type VARCHAR(30) NOT NULL,
     CONSTRAINT FK_CLIENT_USER FOREIGN KEY (UserID) REFERENCES [USER] (UserID) ON DELETE CASCADE,
-    CONSTRAINT CK_CLIENT_type CHECK (client_type IN ('Individual', 'Organization'))
+    CONSTRAINT CK_CLIENT_type CHECK (client_type IN ('Individual', 'Organization')),
+    ,CONSTRAINT CK_CLIENT_org CHECK (client_type = 'Individual' OR (organization_name IS NOT NULL AND LEN(LTRIM(RTRIM(organization_name))) > 0))
 );
 
 CREATE TABLE FREELANCER (
