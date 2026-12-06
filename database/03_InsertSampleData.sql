@@ -367,19 +367,30 @@ BEGIN
     VALUES (@pid, 'Completed', 100, 'Churn prediction model delivered and accepted.');
 END;
 
-INSERT INTO REVIEW
-(projectID, clientID, freelancerID, rating, comment)
-VALUES
-(1,1,2,5,'Excellent chatbot development work.'),
-(2,1,4,4,'Very good machine learning solution.'),
-(3,1,6,5,'Excellent computer vision application.'),
-(4,1,12,4,'Good sentiment analysis results.'),
-(5,1,18,5,'Great recommendation system.'),
-(6,1,20,4,'Very professional delivery.'),
-(7,1,2,5,'Excellent fraud detection solution.'),
-(8,1,4,3,'Good image classification work.'),
-(9,1,6,4,'Creative AI content generation.'),
-(10,1,12,5,'Excellent dashboard development.');
+-- Project 6 (Speech Recognition, client 17)
+INSERT INTO REVIEW (assignmentID, reviewerID, rating, comment, reviewDate) VALUES
+(3,17,5,'Excellent speech recognition work, delivered ahead of schedule.','2026-10-16'),
+(3, 18, 5,'Clear requirements and prompt payment. A pleasure to work with.','2026-10-17'),
+(4, 17,4,'Good transcription clean-up, only minor revisions needed.', '2026-10-26'),
+(4, 2,4, 'Responsive client and feedback was clear and timely.', '2026-10-27'),
+(5, 17,5,'Solid ML pipeline and a smooth deployment.','2026-11-05'),
+(5, 12 3,'Scope grew during the project, but the final payment was on time.','2026-11-06');
+
+-- Project 11 (Customer Churn Prediction, client 14)
+DECLARE @a4  INT = (SELECT a.assignmentID FROM ASSIGNMENT a
+                    JOIN PROPOSAL pr ON pr.proposalID = a.proposalID
+                    JOIN PROJECT p ON p.projectID = pr.projectID
+                    WHERE p.title = 'Customer Churn Prediction' AND pr.UserID = 4);
+DECLARE @a12 INT = (SELECT a.assignmentID FROM ASSIGNMENT a
+                    JOIN PROPOSAL pr ON pr.proposalID = a.proposalID
+                    JOIN PROJECT p ON p.projectID = pr.projectID
+                    WHERE p.title = 'Customer Churn Prediction' AND pr.UserID = 12);
+
+INSERT INTO REVIEW (assignmentID, reviewerID, rating, comment, reviewDate) VALUES
+(@a4,14,5,'Accurate churn model with clear documentation.','2026-08-11'),
+(@a4,4, 4,'Well-organised client who provided the data on time.', '2026-08-12'),
+(@a12,14,4,'Reliable pipeline, deployment took slightly longer.','2026-08-11'),
+(@a12, 12,5,'Great collaboration and quick approvals.', '2026-08-13');
 
 
 INSERT INTO PROJECT_TRACKING
