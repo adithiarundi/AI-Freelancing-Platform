@@ -293,7 +293,7 @@ INSERT INTO PROPOSAL (projectID, UserID, estimated_days, cover_letter, submitted
     (7,2,50,'I can add text-based signal analysis for transaction descriptions.','2026-10-21','Accepted'),
     (7,6,70,'I can build the monitoring and evaluation tooling for the detection models.','2026-10-22','Accepted'),
     (9,20,40,'I can build the generative content pipeline using fine-tuned models.','2026-10-05','Accepted'),
-    (9,2,45,'I will handle prompt design and content quality evaluation.','2026-10-06','Accepted')
+    (9,2,45,'I will handle prompt design and content quality evaluation.','2026-10-06','Accepted'),
     (1,2,30,'I have built several retail chatbots and can integrate it with your product catalogue.','2026-11-05','Pending'),
     (1,12,45,'I can build the chatbot backend and recommendation hooks.','2026-11-07','Rejected'),
     (2,4,50,'I will build and validate the price model using cross-validated regression methods.','2026-11-10','Pending'),
