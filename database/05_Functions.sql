@@ -67,4 +67,20 @@ BEGIN
 END;
 GO
 
+-- Calculate client ratings UDF 03
+CREATE OR ALTER FUNCTION dbo.fn_AverageClientRating (@ClientID INT)
+RETURNS DECIMAL (4,2)
+AS
+BEGIN
+    DECLARE @Average DECIMAL(4,2);
 
+    SELECT @Average = AVG(CAST(r.rating AS DECIMAL(4,2)))
+    FROM REVIEW r
+    JOIN ASSIGNMENT a ON a.assignmentID = r.assignmentID
+    JOIN PROPOSAL pr ON pr.proposalID = a.proposalID
+    JOIN PROJECT p ON p.projectID = pr.projectID
+    WHERE p.clientID = @ClientID AND r.reviewerID = pr.UserID;
+
+    RETURN ISNULL(@Average, 0);
+END;
+GO
