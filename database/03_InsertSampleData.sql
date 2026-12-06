@@ -315,18 +315,24 @@ SELECT * FROM ASSIGNMENT;
 
 --Member 04: Chavini Dinisha
 INSERT INTO PAYMENT
-(projectID, amount, [status], [date], [method])
+(assignmentID, amount, [status], [date], [method])
 VALUES
-(1,50000,'Completed','2026-11-01','Bank Transfer'),
-(2,25000,'Pending','2026-11-02','Credit Card'),
-(3,30000,'Completed','2026-11-03','PayPal'),
-(4,15000,'Failed','2026-11-04','Bank Transfer'),
-(5,45000,'Completed','2026-11-05','Credit Card'),
-(6,20000,'Pending','2026-11-06','PayPal'),
-(7,35000,'Completed','2026-11-07','Bank Transfer'),
-(8,18000,'Refunded','2026-11-08','Credit Card'),
-(9,40000,'Completed','2026-11-09','PayPal'),
-(10,22000,'Pending','2026-11-10','Bank Transfer');
+(1,150000.00,'Completed','2026-11-15','Bank Transfer'),
+(1,100000.00,'Completed','2026-11-28','Bank Transfer'),
+(1,50000.00,'Pending','2026-12-04','Credit Card'),
+(2,200000.00,'Completed','2026-11-20','Bank Transfer'),
+(2,50000.00,'Failed','2026-12-01','Credit Card'),
+(3,100000.00,'Completed','2026-09-06','Bank Transfer'),
+(3,116666.67,'Completed','2026-10-16','Bank Transfer'),
+(4,100000.00,'Completed','2026-09-11','Credit Card'),
+(4,116666.67,'Completed','2026-10-26','Credit Card'),
+(5,216666.66,'Completed','2026-11-05','Bank Transfer'),
+(6,100000.00,'Completed','2026-11-05','Bank Transfer'),
+(7,80000.00,'Completed','2026-11-10','Credit Card'),
+(7,50000.00,'Pending','2026-12-12','Credit Card'),
+(8,50000.00,'Pending','2026-12-08','Bank Transfer'),
+(9,40000.00,'Completed','2026-10-26','Credit Card'),
+(10,20000.00,'Failed','2026-10-27','Credit Card');
 
 
 INSERT INTO REVIEW
