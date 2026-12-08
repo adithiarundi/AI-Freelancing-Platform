@@ -1,4 +1,4 @@
-<?php //Teesha Udari
+<?php //Member 01: Teesha Udari
 require_once __DIR__.'/../includes/functions.php'; 
 require_roles(['Admin','Freelancer','Client','Manager']); 
 require_once __DIR__.'/../config/database.php';
