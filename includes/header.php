@@ -1,4 +1,4 @@
-<?php
+<?php //Member 03: Mewni Kulathunga
 require_once __DIR__.'/functions.php';
 if(!isset($pageTitle)) $pageTitle= 'AI Freelancing Platform';
 ?>
