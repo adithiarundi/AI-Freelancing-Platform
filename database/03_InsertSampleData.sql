@@ -238,50 +238,6 @@ FROM (VALUES
 ) AS v(fid, serviceName)
 JOIN AISERVICE s ON s.serviceName = v.serviceName;
 
-SELECT * FROM AISKILL;
-
-SELECT * FROM AISERVICE;
-
-SELECT * FROM PROJECT;
-
-SELECT * FROM PROJECT_REQUIREMENT;
-
-SELECT
-    P.projectID,
-    P.title,
-    S.skillID,
-    S.skillName
-FROM PROJECT_AISKILL PS -- = temporary short name (alias)
-JOIN PROJECT P
-    ON PS.projectID = P.projectID
-JOIN AISKILL S
-    ON PS.skillID = S.skillID
-ORDER BY P.projectID;
-
-SELECT
-    F.UserID,
-    F.Bio,
-    S.skillID,
-    S.skillName,
-    FS.Exp_years
-FROM FREELANCER_AISKILL FS --FS = temporary short name (alias)
-JOIN FREELANCER F
-    ON FS.freelancerUserID = F.UserID
-JOIN AISKILL S
-    ON FS.skillID = S.skillID;
-
-SELECT
-    F.UserID,
-    F.Bio,
-    S.serviceID,
-    S.serviceName,
-    S.category
-FROM FREELANCER_AISERVICE FS 
-JOIN FREELANCER F
-    ON FS.freelancerUserID = F.UserID
-JOIN AISERVICE S
-    ON FS.serviceID = S.serviceID;
-
 --Member 03: Mewni Kulathunga
 INSERT INTO PROPOSAL (projectID, UserID, estimated_days, cover_letter, submitted_date, status) VALUES
     (3,6,60,'I have delivered face detection and recognition systems using deep learning and will lead this build.','2026-10-15','Accepted'),
@@ -314,10 +270,6 @@ VALUES
     (9,'2026-10-25','2026-12-04','Canceled',300000.00,0,300000.00),
     (10,'2026-10-25','2026-12-09','Canceled',300000.00,0,300000.00);
 
-SELECT * FROM PROPOSAL;
-
-SELECT * FROM ASSIGNMENT;
-
 --Member 04: Chavini Dinisha
 INSERT INTO PAYMENT
 (assignmentID, amount, [status], [date], [method])
@@ -339,7 +291,7 @@ VALUES
 (9,40000.00,'Completed','2026-10-26','Credit Card'),
 (10,20000.00,'Failed','2026-10-27','Credit Card');
 
--- Project 11: a second fully completed project so REVIEW has enough valid (Completed) assignments
+-- Member 02: Adithi Arundi 
 IF NOT EXISTS (SELECT 1 FROM PROJECT WHERE title = 'Customer Churn Prediction')
 BEGIN
     INSERT INTO PROJECT (clientID, description, postDate, title, deadline, budget, status)
@@ -372,7 +324,6 @@ BEGIN
     VALUES (@pid, 'Completed', 100, 'Churn prediction model delivered and accepted.');
 END;
 
--- Project 6 (Speech Recognition, client 17)
 INSERT INTO REVIEW (assignmentID, reviewerID, rating, comment, reviewDate) VALUES
 (3,17,5,'Excellent speech recognition work, delivered ahead of schedule.','2026-10-16'),
 (3,18, 5,'Clear requirements and prompt payment. A pleasure to work with.','2026-10-17'),
@@ -381,7 +332,7 @@ INSERT INTO REVIEW (assignmentID, reviewerID, rating, comment, reviewDate) VALUE
 (5,17,5,'Solid ML pipeline and a smooth deployment.','2026-11-05'),
 (5, 12, 3,'Scope grew during the project, but the final payment was on time.','2026-11-06');
 
--- Project 11 (Customer Churn Prediction, client 14)
+--Member 01: Teesha Udari
 DECLARE @a4  INT = (SELECT a.assignmentID FROM ASSIGNMENT a
                     JOIN PROPOSAL pr ON pr.proposalID = a.proposalID
                     JOIN PROJECT p ON p.projectID = pr.projectID
@@ -397,7 +348,7 @@ INSERT INTO REVIEW (assignmentID, reviewerID, rating, comment, reviewDate) VALUE
 (@a12,14,4,'Reliable pipeline, deployment took slightly longer.','2026-08-11'),
 (@a12, 12,5,'Great collaboration and quick approvals.', '2026-08-13');
 
-
+--Member 04: Chavini Dinisha
 INSERT INTO PROJECT_TRACKING (projectID, projectStatus, progressPercentage, updatedDate, statusDescription) VALUES
 (1,'Open',0,'2026-10-28', 'Project open for proposals.'),
 (2,'Open',0,'2026-11-02','Project open for proposals.'),
