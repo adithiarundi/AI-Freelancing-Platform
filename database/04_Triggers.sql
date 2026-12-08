@@ -62,16 +62,6 @@ BEGIN
 END;
 GO
 
-INSERT INTO FREELANCER (UserID, Bio, hourly_rate, experience_years) VALUES (1, 'Should fail!', 3000, 1);
-SELECT * FROM FREELANCER;
-INSERT INTO CLIENT (UserID, organization_name, client_type) VALUES (2, 'Should fail!', 'Organization');
-SELECT * FROM CLIENT;
-INSERT INTO ADMIN (UserID, Access_level) VALUES (5, 'Full');
-SELECT * FROM ADMIN;
-INSERT INTO MANAGER (UserID, Department) VALUES (8, 'Operations');
-SELECT * FROM MANAGER;
-
-
 --Member 02 : Adithi Arundi - Trigger (Update amountPaid / outstandingAmount when a payment is recorded)
 GO
 CREATE OR ALTER TRIGGER dbo.trg_UpdatePaymentAmount
@@ -117,7 +107,6 @@ END;
 GO
 
 -- One-time resync: makes ASSIGNMENT match the sample payments loaded in 03
--- (needed because 03 runs before this trigger exists)
 UPDATE a
 SET amountPaid = ISNULL(p.TotalPaid, 0),
     outstandingAmount = a.agreedAmount - ISNULL(p.TotalPaid, 0)
