@@ -1,1 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #111621;
+    --blue: #858FBE;
+    --blue2: #A4B4CD;
+    --cream: #D9E1F1;
+    --rose: #4F5B81;
+    --muted: rgba(17,22,33,.62);
+    --line: rgba(17,22,33,.12);
+    --glass: rgba(255,255,253,.72);
+    --shadow: 0 24px 70px rgba(17,22,33,.12);
+    --radius: 22px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at 12% 10%,rgba(79,91,129,.55),transparent 30%),radial-gradient(circle at 88% 20%,rgba(164,180,205,.35),transparent 32%),linear-gradient(135deg,#D9E1F1 0%,#D9E1F1 52%,rgba(164,180,205,.18) 100%);
+    color: var(--ink);
+    font-family: 'DM Sans',sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+body:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+    background-image: radial-gradient(rgba(17,22,33,.17) .7px,transparent .7px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom,black,transparent 75%);
+    z-index: -1;
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+    transition: color .2s,transform .2s;
+}
+
+a:hover {
+    color: var(--ink);
+}
+
+button,
+.button {
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 21px;
+    background: linear-gradient(110deg,var(--ink),#858FBE);
+    color: white;
+    font: 600 14px 'DM Sans',sans-serif;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(17,22,33,.18);
+    transition: transform .25s,box-shadow .25s;
+}
+
+button:hover,
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 32px rgba(17,22,33,.24);
+    color: white;
+}
+
+button:active,
+.button:active {
+    transform: translateY(0);
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    color: var(--ink);
+    background: rgba(217,225,241,.82);
+    border: 1px solid rgba(17,22,33,.16);
+    border-radius: 12px;
+    padding: 12px 14px;
+    outline: none;
+    max-width: 100%;
+    transition: border .2s,box-shadow .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(133,143,190,.13);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+label {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 8px 12px 10px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(17,22,33,.78);
+}
+
 
