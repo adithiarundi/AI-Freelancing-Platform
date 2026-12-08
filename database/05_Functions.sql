@@ -21,10 +21,6 @@ BEGIN
 END;
 GO
 
-
-SELECT UserID, dbo.fn_FreelancerAcceptanceRate(UserID) AS AcceptanceRatePercent
-FROM FREELANCER;
-
 --Member 04: Chavini Dinisha
 --calculate payment totals UDF 01
 GO
@@ -48,8 +44,9 @@ BEGIN
 END;
 GO
 
- -- Calculate freelancer ratings UDF 02
- go
+--Member 02: Adithi Arundi
+-- Calculate freelancer ratings UDF 02
+GO
 CREATE OR ALTER FUNCTION dbo.fn_AverageFreelancerRating (@FreelancerID INT)
 RETURNS DECIMAL(4,2)
 AS

@@ -58,3 +58,8 @@ SELECT * FROM ADMIN;
 INSERT INTO MANAGER (UserID, Department) VALUES (8, 'Operations');
 SELECT * FROM MANAGER;
 
+
+--Functions
+SELECT UserID, dbo.fn_FreelancerAcceptanceRate(UserID) AS AcceptanceRatePercent
+FROM FREELANCER;
+
