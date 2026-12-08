@@ -1,55 +1,60 @@
-<?php
-require_once __DIR__ . '/../includes/auth.php';
-require_once __DIR__ . '/../config/database.php';
+<?php //Member 02: Adithi Arundi
+require_once __DIR__.'/../includes/auth.php';
+if(current_user()) redirect(role_home(current_role()));
+$error='';
 
-if (current_user()) {redirect(ROLE_HOME[current_user()['role']]); }
-$error = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_SESSION['fails'] ?? 0) >= 5 && time() < ($_SESSION['lock'] ?? 0)) {
-    $error = 'Too many attempts. Wait a minute and try again!';
-} elseif ($_SERVER['REQUEST_METHOD'] === 'POST'){
+if($_SERVER['REQUEST_METHOD']==='POST') {
     csrf_check();
-    $email = trim($_POST['email'] ?? '');
-    $pass = (string)($_POST['password'] ?? '');
-
-    $st = $pdo->prepare('SELECT UserID, Fname, Role, password_hash, Account_Status FROM [USER] WHERE Email = ?');
-    $st->execute([$email]);
-    $u = $st->fetch(PDO::FETCH_ASSOC);
-
-    $ok = false;
-    if ($u) {
-        if (password_verify($pass, $u['password_hash'])) {
-            $ok = true;
-        } elseif (hash_equals(strtoupper($u['password_hash']), strtoupper(hash('sha256', $pass)))){
-            $ok = true;
-            $up = $pdo->prepare('UPDATE [USER] SET password_hash = ? WHERE UserID = ?');
-            $up->execute([password_hash($pass, PASSWORD_DEFAULT), $u['UserID']]);
-        }
-    }
-    if($ok && $u['Account_Status'] === 'Active') {
-        session_regenerate_id(true);
-        $_SESSION['user'] = ['id' => (int)$u['UserID'], 'name' => $u['Fname'], 'role' => $u['Role']];
-        redirect(ROLE_HOME[$u['Role']]);
-    }
-    $error = $ok ? 'This account is inactive.' : 'Invalid email or password.';
-    $_SESSION['fails'] = ($_SESSION['fails'] ?? 0) + 1;
-    if ($_SESSION['fails'] >= 5) { $_SESSION['lock'] = time() + 60; $_SESSION['fails'] = 5; }
+    $email=trim($_POST['email']??''); 
+    $password=(string)($_POST['password']??'');
+    if(login_user($email,$password)) redirect(role_home(current_role()));
+    $error='Invalid credentials or inactive account.';
 }
-
-$pageTitle = 'Sign In'; $bare = true;
-require __DIR__ . '/../includes/header.php';
 ?>
 
-<div class = "auth">
-    <div class = "bubble rise"></div>
-    <form method = "post" class = "glass tilt rise" style = "--d:.2s">
-        <?= csrf_field() ?>
-        <small>WELCOME BACK!</small><h1>Sign in to your orbit</h1>
-        <?php if ($error): ?><div class="alert error"><?=h($error) ?></div><?php endif; ?>
-        <label>Email</label><input type = "email" name = "email" required value = "<?= h($_POST['email'] ?? '') ?>">
-        <label>Password</label><input type = "password" name = "password" required>
-        <button type = "submit" style = "width: 100%">LOGIN -> </button>
-        <p style = "text-align:center">No account? <a href = "/public/register.php"><b>Create one!</b></a></p>
-    </form>
-</div>
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#111621">
+        <title>Sign in · AI Freelancing Platform</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    
+    <body>
+        <div class="auth-shell">
+            <aside class="auth-brand">
+                <a class="brand-mark" href="index.php" style="color:white">
+                    <span class="brand-symbol">AI</span> AI Freelancing Platform</a>
+                    <div>
+                        <span class="eyebrow">WELCOME BACK</span>
+                        <h1>Your next<br>breakthrough<br>starts here.</h1>
+                        <p>Sign in to continue building, collaborating and bringing AI-powered ideas to life.</p>
+                    </div>
+                    <small>Intelligence in motion.</small>
+            </aside>
+            <section class="auth-card">
+                <h1>Welcome back</h1>
+                <p>Sign in to access your role-specific workspace.</p>
+                <?php if($error) echo '<div class="error-list">'.h($error).'</div>'; ?>
+                <form method="post"><?=csrf_field()?>
+                    <label>Email address
+                        <input type="email" name="email" autocomplete="username" required>
+                    </label>
+                    <label>Password
+                        <input type="password" name="password" autocomplete="current-password" required>
+                    </label>
+                    <button type="submit">Sign in&nbsp; ↗</button>
+                </form>
+                <p>New to the platform? 
+                    <a href="register.php">Create an account</a>
+                </p>
+                <p>
+                    <a href="index.php">← Back to home</a>
+                </p>
+            </section>
+        </div>
+
+        <script src="js/script.js" defer></script>
+    </body>
+</html>
