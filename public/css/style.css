@@ -2423,3 +2423,211 @@ main p,
 .app-page main p {
     color: rgba(217,225,241,.84);
 }
+
+main h1,
+main h2,
+main h3,
+.page-content h1,
+.page-content h2,
+.page-content h3 {
+    color: #D9E1F1;
+}
+
+
+main a,
+.page-content a {
+    color: #A4B4CD;
+}
+
+
+main a:hover,
+.page-content a:hover {
+    color: #D9E1F1;
+}
+
+
+form,
+.auth-card,
+.review-card,
+.empty-state,
+.review-project,
+.stat-card,
+.action-card,
+table,
+.feature-card,
+.float-chip,
+.hero-signal {
+    color: #D9E1F1;
+}
+
+
+form label,
+.auth-card label,
+.review-form label {
+    color: rgba(217,225,241,.9);
+}
+
+
+input,
+select,
+textarea {
+    color: #D9E1F1!important;
+    background: rgba(17,22,33,.88)!important;
+    border-color: rgba(164,180,205,.34)!important;
+}
+
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(217,225,241,.58)!important;
+}
+
+
+select option {
+    color: #D9E1F1;
+    background: #1C1C2F;
+}
+
+
+button,
+.button {
+    color: #111621;
+    background: linear-gradient(115deg,#D9E1F1,#A4B4CD 52%,#858FBE);
+}
+
+
+button:hover,
+.button:hover {
+    color: #111621;
+}
+
+
+.error-list,
+.success,
+.alert-success,
+.flash-success {
+    color: #D9E1F1!important;
+    background: rgba(79,91,129,.34)!important;
+    border-color: rgba(164,180,205,.32)!important;
+}
+
+
+.badge,
+.status,
+.pill {
+    border-color: rgba(164,180,205,.28);
+}
+
+
+.hero-art .glass-core {
+    border-color: rgba(217,225,241,.4);
+}
+
+
+.core-logo svg {
+    overflow: visible;
+}
+
+
+.core-logo svg .network-line {
+    stroke: #A4B4CD;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    opacity: .9;
+}
+
+
+.core-logo svg .network-ring {
+    stroke: #D9E1F1;
+    stroke-width: 2.5;
+    fill: rgba(79,91,129,.18);
+}
+
+
+.core-logo svg .network-node {
+    fill: #858FBE;
+    stroke: #D9E1F1;
+    stroke-width: 2;
+}
+
+
+.core-logo svg .network-node.center {
+    fill: #D9E1F1;
+    stroke: #858FBE;
+    stroke-width: 3;
+}
+
+
+.core-logo svg .network-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nodePulse 2.8s ease-in-out infinite;
+}
+
+
+.core-logo svg .network-node:nth-of-type(2) {
+    animation-delay: .35s;
+}
+
+
+.core-logo svg .network-node:nth-of-type(3) {
+    animation-delay: .7s;
+}
+
+
+.core-logo svg .network-node:nth-of-type(4) {
+    animation-delay: 1.05s;
+}
+
+
+.core-logo svg .network-node:nth-of-type(5) {
+    animation-delay: 1.4s;
+}
+
+
+@keyframes nodePulse {
+    0%,100% {
+        transform: scale(.88);
+        opacity: .75;
+    }
+    50% {
+        transform: scale(1.16);
+        opacity: 1;
+    }
+}
+
+
+@media (prefers-reduced-motion:reduce) {
+    .core-logo svg .network-node {
+        animation: none;
+    }
+}
+
+
+main > ul > li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+
+main > ul > li > form {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+
+main > ul > li > form button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+}
