@@ -63,3 +63,12 @@ SELECT * FROM MANAGER;
 SELECT UserID, dbo.fn_FreelancerAcceptanceRate(UserID) AS AcceptanceRatePercent
 FROM FREELANCER;
 
+
+--Views
+SELECT * FROM vw_UserProfileSummary;
+SELECT * FROM vw_UserProfileSummary WHERE Role = 'Client';
+SELECT * FROM vw_UserProfileSummary WHERE Role = 'Freelancer';
+SELECT * FROM vw_UserProfileSummary WHERE Role = 'Admin';
+SELECT * FROM vw_UserProfileSummary WHERE Role = 'Manager';
+
+SELECT * FROM dbo.vw_ProposalAssignmentSummary;

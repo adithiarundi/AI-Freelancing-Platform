@@ -22,11 +22,6 @@ LEFT JOIN ADMIN a ON a.UserID = u.UserID
 LEFT JOIN MANAGER m ON m.UserID = u.UserID;
 GO
 
-SELECT * FROM vw_UserProfileSummary;
-SELECT * FROM vw_UserProfileSummary WHERE Role = 'Client';
-SELECT * FROM vw_UserProfileSummary WHERE Role = 'Freelancer';
-SELECT * FROM vw_UserProfileSummary WHERE Role = 'Admin';
-SELECT * FROM vw_UserProfileSummary WHERE Role = 'Manager';
 
 --Member 03: Mewni Kulathunga - Proposal Assignment Summary
 
@@ -80,9 +75,6 @@ LEFT JOIN dbo.ASSIGNMENT a
     ON a.proposalID = pr.proposalID;
 
 GO
-
-SELECT * FROM dbo.vw_ProposalAssignmentSummary;
-
 
 --Member 01: Teesha Udari 
 GO
