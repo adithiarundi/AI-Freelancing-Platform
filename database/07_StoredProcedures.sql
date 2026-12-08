@@ -85,11 +85,6 @@ EXEC sp_CreateProject
     @Deadline = '2027-05-30',
     @Budget = 850000;
 
---verify the inserted newproject
-SELECT *FROM PROJECT
-WHERE title = 'AI Resume Screening System';
-
-
 -- MEMBER 04: STORED PROCEDURE 1
 -- Get all payments for a particular project
 
@@ -178,7 +173,7 @@ BEGIN
     );
 END;
 
--- Member 01: Assign a complaint to an admin 
+-- Member 01:Teesha Udari -  Assign a complaint to an admin 
 GO
 CREATE OR ALTER PROCEDURE dbo.usp_AssignComplaint
     @ComplaintID INT,
@@ -216,7 +211,7 @@ BEGIN
 END;
 GO
 
--- Member 01: Resolve or reject a complaint 
+-- Member 02:Adithi Arundi -  Resolve or reject a complaint 
 CREATE OR ALTER PROCEDURE dbo.usp_ResolveComplaint
     @ComplaintID INT,
     @AdminUserID INT,

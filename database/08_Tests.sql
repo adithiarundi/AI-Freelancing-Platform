@@ -72,3 +72,8 @@ SELECT * FROM vw_UserProfileSummary WHERE Role = 'Admin';
 SELECT * FROM vw_UserProfileSummary WHERE Role = 'Manager';
 
 SELECT * FROM dbo.vw_ProposalAssignmentSummary;
+
+
+--Stored procedures
+SELECT *FROM PROJECT
+WHERE title = 'AI Resume Screening System';
