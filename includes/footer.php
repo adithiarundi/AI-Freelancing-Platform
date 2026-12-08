@@ -1,4 +1,3 @@
 </main>
-<footer class="container foot"> AI Projects and Services Freelancing Platform</footer>
-</body>
-</html>
+<script src = "../public/js/script.js" defer></script>
+</body></html>
