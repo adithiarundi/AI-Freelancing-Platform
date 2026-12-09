@@ -1,6 +1,6 @@
 <?php
 
-$server = ""; //Add the server name
+$server = "SAN-W11PC\SQLEXPRESS"; //Add the server name
 $database = "AI_FreelancingPlatform";
 
 try {
