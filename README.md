@@ -1,5 +1,5 @@
 # AI-Freelancing-Platform
-AI Projects and Services Freelancing Platform – Group 60 Coursework
+AI Projects and Services Freelancing Platform – **Group 60** Coursework
 
 <img src = "docs/landing-page.png">
 
