@@ -1,7 +1,7 @@
 # AI-Freelancing-Platform
-AI Projects and Services Freelancing Platform – Group 60 Coursework
+AI Projects and Services Freelancing Platform – **Group 60** Coursework
 
-![Landing page] (docs/landing-page.png)
+<img src = "docs/landing-page.png">
 
 A PHP, MS SQL server web application where clients find AI talent and freelancers turn complex challenges into real projects. It covers the full workflow from registration to projects, proposals, assignments, progress tracking, payments, reviews, complaints and reports. 
 
