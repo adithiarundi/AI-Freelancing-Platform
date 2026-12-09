@@ -41,7 +41,7 @@ phone FROM [USER] u LEFT JOIN CLIENT c ON c.UserID=u.UserID LEFT JOIN FREELANCER
 page_start('My Profile'); 
 foreach($errors as $e) echo '<p>'.h($e).'</p>';
 echo '<form method="post">'.csrf_field();
-foreach(['Fname'=>'First name','Lname'=>'Last name','country'=>'Country'] as $k=>$label) field($label,strtolower($k),u[k]??'');
+foreach(['Fname'=>'First name','Lname'=>'Last name','country'=>'Country'] as $k=>$label) field($label,strtolower($k),$u[$k]??'');
 field('Phone','phone',$u['phone']??'');
 if($role==='Freelancer') { 
     echo '<label>Bio<br><textarea name="bio">'.h($u['Bio']??'').'</textarea></label><br>'; 
