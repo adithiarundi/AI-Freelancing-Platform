@@ -3,7 +3,7 @@ require_once __DIR__.'/functions.php';
 require_once __DIR__.'/../config/database.php';
 
 function login_user(string $email, string $password): bool {
-    $u = one('SELECT UserID, Fname, Lname,Email,Role,password_hash, Account_Status FROM [USER] WHERE Email =?'. [$email]);
+    $u = one('SELECT UserID, Fname, Lname,Email,Role,password_hash, Account_Status FROM [USER] WHERE Email =?', [$email]);
     if(!$u || $u['Account_Status'] !== 'Active') return false;
     $hash= (string)$u ['password_hash'];
     $ok = password_verify($password, $hash);
