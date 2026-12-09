@@ -1,6 +1,6 @@
 <?php
 
-$server = "LAPTOP-A0SICM4T\SQLEXPRESS";
+$server = ""; //Add the server name
 $database = "AI_FreelancingPlatform";
 
 try {
